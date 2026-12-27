@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>АРМАФ — производство изделий для благоустройства в Севастополе</title>
+<meta name="description" content="Скамейки, урны, вазоны, амфоры и ограничители движения из бетона и металла. Собственное производство в Севастополе: 25 лет опыта, 1500 м² цехов, 3 узла выпуска изделий из бетона.">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<style>
+  :root{
+    --bone:#F5F2EC;
+    --bone-2:#EDE8DE;
+    --card:#FBF9F5;
+    --white:#FFFFFF;
+    --pine:#1F2E26;
+    --pine-2:#2C4034;
+    --sage:#87957F;
+    --brass:#A98152;
+    --ink:#151A16;
+    --muted:#5E665D;
+    --line:rgba(31,46,38,.13);
+    --line-strong:rgba(31,46,38,.24);
+    --shadow:0 24px 60px -30px rgba(21,26,22,.45);
+    --shadow-soft:0 10px 30px -18px rgba(21,26,22,.35);
+    --r-lg:30px;
+    --r-md:22px;
+    --r-sm:14px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --container:1200px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bone);color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* тёплый фон: световые пятна + мягкая бумажная фактура */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(1200px 700px at 50% -14%, rgba(169,129,82,.10), transparent 64%),
+      linear-gradient(180deg,#F8F5EF 0%, #F4F0E8 42%, #F1ECE3 100%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.9;
+    background-image:url("assets/img/texture-concrete.jpg");
+    background-size:640px 640px;
+    mix-blend-mode:multiply;
+  }
+  h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.08;letter-spacing:-.025em}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  input,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:6px}
+  .container{width:min(100% - 40px,var(--container));margin-inline:auto}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--pine);color:var(--bone);padding:10px 18px;border-radius:999px;transition:top .2s}
+  .skip:focus-visible{top:12px}
+
+  /* ---------- header ---------- */
+  .progress{position:fixed;top:0;left:0;height:2px;background:var(--brass);width:0;z-index:120;transition:width .1s linear}
+  .header{position:fixed;inset:0 0 auto;z-index:140;height:76px;display:flex;align-items:center;
+    background:rgba(245,242,236,.72);backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1);
+    border-bottom:1px solid transparent;transition:border-color .3s,background .3s,box-shadow .3s}
+  .header.scrolled{background:rgba(245,242,236,.93);border-bottom-color:var(--line);box-shadow:0 8px 30px -24px rgba(21,26,22,.6)}
+  .header .container{display:flex;align-items:center;gap:28px}
+  .brand{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:0 0 auto;line-height:1}
+  .brand-name{font-size:20px;font-weight:600;letter-spacing:.26em;color:var(--pine);transition:color .25s}
+  .brand-sub{font-size:8.5px;letter-spacing:.1em;color:var(--muted);text-transform:lowercase}
+  .brand:hover .brand-name{color:var(--brass)}
+  .nav{display:flex;gap:1px;margin-left:auto}
+  .nav a{position:relative;padding:9px 10px;font-size:14.5px;color:var(--muted);border-radius:999px;transition:color .25s,background .25s;white-space:nowrap}
+  .nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:1px;background:var(--pine);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+  .nav a:hover,.nav a.active{color:var(--ink)}
+  .nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
+  .header-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .header-phone{font-size:14.5px;font-weight:600;padding:9px 6px;white-space:nowrap}
+  .header-phone:hover{color:var(--brass)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;
+    background:var(--pine);color:var(--bone);font-size:15px;font-weight:600;letter-spacing:.01em;border:1px solid var(--pine);
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -16px rgba(31,46,38,.8);background:var(--pine-2)}
+  .btn:active{transform:translateY(0)}
+  .btn svg{width:17px;height:17px;flex:0 0 auto}
+  .btn--sm{padding:11px 18px;font-size:14px}
+  .btn--ghost{background:transparent;color:var(--pine);border-color:var(--line-strong)}
+  .btn--ghost:hover{background:rgba(31,46,38,.06);box-shadow:none}
+  .btn--light{background:var(--bone);color:var(--pine);border-color:var(--bone)}
+  .btn--light:hover{background:#fff}
+  .header-call{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center}
+  .header-call svg{width:18px;height:18px}
+  .burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;align-items:center;justify-content:center}
+  .burger svg{width:20px;height:20px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:132px 0 0;position:relative}
+  .hero-media{position:relative}
+  .hero-media::before{
+    content:"";position:absolute;inset:-6% -8% -12% -6%;z-index:-1;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(169,129,82,.30), rgba(169,129,82,0) 72%);
+    filter:blur(8px);pointer-events:none;
+  }
+  .section-head h2{position:relative}
+  .about{box-shadow:0 32px 80px -60px rgba(31,46,38,.5)}
+  .about-stats{background:radial-gradient(420px 220px at 12% 0%, rgba(169,129,82,.10), transparent 70%)}
+  .hero-blueprint{
+    position:absolute;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(31,46,38,.07) 0 1px, transparent 1px 74px),
+      repeating-linear-gradient(0deg, rgba(31,46,38,.07) 0 1px, transparent 1px 74px);
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.85) 8%, rgba(0,0,0,0) 82%);
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.85) 8%, rgba(0,0,0,0) 82%);
+  }
+  .hero{position:relative;overflow:hidden;background:
+    radial-gradient(1200px 620px at 14% -14%, rgba(169,129,82,.22), transparent 62%),
+    radial-gradient(1000px 560px at 92% -6%, rgba(135,149,127,.20), transparent 64%),
+    linear-gradient(180deg, rgba(255,255,255,.55), rgba(245,242,236,0) 78%)}
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+  .hero::before{width:820px;height:820px;right:-260px;top:-300px;border:1px solid rgba(169,129,82,.28)}
+  .hero::after{width:520px;height:520px;right:60px;top:60px;border:1px solid rgba(135,149,127,.32)}
+  .hero>.container{position:relative;z-index:1}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:600}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--brass)}
+  .hero h1{font-size:clamp(38px,4.7vw,66px);margin:22px 0 22px;letter-spacing:-.035em;line-height:1.02}
+  .hero h1 em{font-style:normal;color:var(--sage)}
+  .hero-lead{max-width:50ch;font-size:17.5px;color:var(--muted);line-height:1.62}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .hero-note{margin-top:22px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .hero-note svg{width:15px;height:15px;color:var(--brass);flex:0 0 auto}
+  .hero-media{position:relative}
+  .hero-media .frame{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3.35}
+  .hero-media .frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.01)}
+  .hero-media .frame .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s var(--ease)}
+  .hero-media .frame .hero-img.active{opacity:1}
+  .hero-dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:7px;z-index:3}
+  .hero-dots button{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.28);padding:0;transition:.3s}
+  .hero-dots button.active{background:#fff;border-color:#fff;transform:scale(1.25)}
+  .hero-dots button:focus-visible{outline-offset:3px}
+  .hero-media .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,26,22,0) 55%,rgba(21,26,22,.28))}
+  .rating-card{position:absolute;left:-22px;bottom:26px;background:rgba(251,249,245,.94);backdrop-filter:blur(8px);
+    border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-soft);display:flex;align-items:center;gap:14px;max-width:250px}
+  .rating-card b{font-size:26px;line-height:1}
+  .rating-card small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+  .stars{display:flex;gap:2px;color:var(--brass);margin-bottom:4px}
+  .stars svg{width:12px;height:12px}
+  .hero-stats{margin-top:64px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+  .stat{padding:22px 24px 24px 0;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;line-height:1}
+  .stat b span{font-size:.55em;color:var(--brass);letter-spacing:0;font-weight:600}
+  .stat small{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.4;max-width:170px}
+
+  /* ---------- sections ---------- */
+  section{padding:96px 0;scroll-margin-top:92px}
+  .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:30px;align-items:end;margin-bottom:44px}
+  .section-head h2{font-size:clamp(28px,3.4vw,44px);line-height:1.06}
+  .section-head p{color:var(--muted);font-size:16px;max-width:56ch}
+  .kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:14px;display:block}
+
+  /* capabilities */
+  .capabilities{border-top:1px solid var(--line)}
+
+  .cap{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.1fr);gap:26px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start;transition:background .3s}
+  .cap:hover{background:rgba(255,255,255,.45)}
+  .cap .num{font-size:12px;letter-spacing:.12em;color:var(--brass);padding-top:5px}
+  .cap h3{font-size:clamp(18px,1.7vw,22px);letter-spacing:-.015em}
+  .cap p{color:var(--muted);font-size:15px}
+  @media (max-width:720px){
+    .cap{grid-template-columns:38px minmax(0,1fr);gap:6px 14px;padding:22px 0}
+    .cap .num{padding-top:3px}
+    .cap h3{font-size:18px}
+    .cap p{grid-column:2}
+  }
+
+  /* categories */
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .cat-card{position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:3/3.7;display:flex;align-items:flex-end;
+    color:#fff;isolation:isolate;background:var(--pine);text-align:left;width:100%}
+  .cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);z-index:-2}
+  .cat-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(21,26,22,.05) 30%,rgba(21,26,22,.82))}
+  .cat-card:hover img{transform:scale(1.06)}
+  .cat-card .body{padding:20px 20px 22px;width:100%}
+  .cat-card .count{position:absolute;top:14px;left:14px;background:rgba(245,242,236,.9);color:var(--pine);
+    font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.02em}
+  .cat-card .cat-title{display:block;font-size:18px;line-height:1.15;letter-spacing:-.01em;font-weight:600}
+  .cat-card .go{margin-top:10px;font-size:12.5px;opacity:.8;display:flex;align-items:center;gap:6px;transition:gap .3s}
+  .cat-card:hover .go{gap:10px}
+  .cat-card--wide{grid-column:span 1}
+  .cat-card--studio{background:#EDE7DA;color:var(--pine)}
+  .cat-card--studio img{object-fit:contain;padding:22px 18px 76px;background:#EDE7DA;mix-blend-mode:multiply}
+  .cat-card--studio::after{background:linear-gradient(180deg,rgba(237,231,218,0) 55%,rgba(237,231,218,.96) 72%)}
+  .cat-card--studio .count{background:var(--pine);color:var(--bone)}
+  .cat-card--studio .cat-title{color:var(--pine)}
+  .cat-card--studio .go{opacity:.6;color:var(--pine)}
+
+  /* catalog */
+  .catalog{background:linear-gradient(180deg,var(--bone) 0%,var(--bone-2) 100%);border-radius:48px 48px 0 0}
+  .toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:28px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 auto}
+  .chip{padding:9px 15px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;color:var(--muted);background:rgba(255,255,255,.35);transition:.25s}
+  .chip:hover{color:var(--ink);border-color:var(--line-strong);background:#fff}
+  .chip.active{background:var(--pine);border-color:var(--pine);color:var(--bone)}
+  .chip .n{opacity:.55;margin-left:6px;font-size:12px}
+  .search{position:relative;flex:0 0 260px}
+  .search input{width:100%;padding:11px 42px 11px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.7);font-size:14px}
+  .search input:focus{outline:none;border-color:var(--pine);background:#fff;box-shadow:0 0 0 4px rgba(31,46,38,.06)}
+  .search svg{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+  .sort{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+  .sort-dd{position:relative}
+  .sort-btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.75);font-size:13.5px;color:var(--ink);cursor:pointer;transition:border-color .2s var(--ease),background .2s var(--ease),box-shadow .2s var(--ease)}
+  .sort-btn:hover{border-color:var(--line-strong);background:#fff}
+  .sort-btn[aria-expanded="true"]{border-color:var(--brass);background:#fff;box-shadow:0 0 0 3px rgba(169,129,82,.13)}
+  .sort-btn .chev{width:14px;height:14px;transition:transform .22s var(--ease)}
+  .sort-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .sort-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:215px;margin:0;padding:6px;list-style:none;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px -26px rgba(21,26,22,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s var(--ease),transform .18s var(--ease);z-index:60}
+  .sort-menu.open{opacity:1;visibility:visible;transform:none}
+  .sort-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;font-size:13.5px;color:var(--ink);cursor:pointer;transition:background .15s var(--ease)}
+  .sort-opt:hover,.sort-opt:focus{background:var(--bone-2);outline:none}
+  .sort-opt.is-active{background:rgba(135,149,127,.17);color:var(--pine);font-weight:600}
+  .sort-opt .tick{width:14px;height:14px;color:var(--brass);opacity:0;flex:none}
+  .sort-opt.is-active .tick{opacity:1}
+  .sort-opt[aria-selected="true"]{background:rgba(135,149,127,.17)}
+  @media (max-width:620px){
+    .sort-menu{left:0;right:auto;min-width:200px}
+  }
+  .result-line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px;font-size:13px;color:var(--muted)}
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .product{min-width:0;background:var(--card);border:1px solid rgba(31,46,38,.08);border-radius:20px;padding:9px;display:flex;flex-direction:column;
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;text-align:left}
+  .product:hover{transform:translateY(-5px);box-shadow:var(--shadow-soft);border-color:rgba(31,46,38,.16)}
+  .product .thumb{position:relative;border-radius:14px;overflow:hidden;background:#fff;aspect-ratio:4/3.15}
+  .product .thumb img{width:100%;height:100%;object-fit:contain;padding:6px;transition:transform .5s var(--ease)}
+  .product:hover .thumb img{transform:scale(1.03)}
+  .product .code{position:absolute;top:8px;left:8px;background:rgba(245,242,236,.92);font-size:10.5px;letter-spacing:.1em;
+    padding:4px 7px;border-radius:6px;color:var(--brass);font-weight:700}
+  .product .info{padding:13px 8px 6px;min-width:0;display:flex;flex-direction:column;gap:6px;flex:1}
+  .product .pname{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .product .specs{font-size:12px;color:var(--muted);line-height:1.45}
+  .product .foot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+  .product .price{font-size:17px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .product .more{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+  .product:hover .more{color:var(--pine)}
+  .more-wrap{display:flex;justify-content:center;margin-top:34px}
+  .empty{padding:60px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line-strong);border-radius:22px}
+  .price-note{margin-top:26px;font-size:12px;color:var(--muted);max-width:75ch}
+  .price-note a{text-decoration:underline;text-underline-offset:3px}
+
+  /* engineering */
+  .eng{background:var(--pine);color:var(--bone);border-radius:48px;padding:0}
+  .eng-inner{padding:84px 0 88px}
+  .eng .kicker{color:#C9A87A}
+  .eng .section-head p{color:rgba(245,242,236,.68)}
+  .eng-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .steps{list-style:none;margin:0;padding:0;border-top:1px solid rgba(245,242,236,.16)}
+  .steps li{display:grid;grid-template-columns:38px 1fr;gap:16px;padding:17px 0;border-bottom:1px solid rgba(245,242,236,.12)}
+  .steps .n{width:28px;height:28px;border-radius:50%;border:1px solid rgba(201,168,122,.55);color:#C9A87A;
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:2px}
+  .steps h3{font-size:15.5px;letter-spacing:-.01em;margin-bottom:4px}
+  .steps p{font-size:13.5px;color:rgba(245,242,236,.62);line-height:1.55}
+  .eng-quote{font-family:Georgia,"Times New Roman",serif;font-size:clamp(23px,2.4vw,30px);line-height:1.35;letter-spacing:-.01em;margin:0 0 18px}
+  .eng-text p{color:rgba(245,242,236,.7);font-size:15.5px;margin-bottom:14px;max-width:52ch}
+  .pergola-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+  .pergola-shot{margin:0;padding:0;border:0;display:block;width:100%;border-radius:16px;overflow:hidden;
+    aspect-ratio:3/4;background:#2c4034;cursor:zoom-in;position:relative;-webkit-appearance:none;appearance:none}
+  .pergola-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(21,26,22,.42));opacity:0;transition:opacity .3s var(--ease)}
+  .pergola-shot:hover::after,.pergola-shot:focus-visible::after{opacity:1}
+  .pergola-shot:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+  .pergola-strip img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+  .pergola-shot:hover img,.pergola-shot:focus-visible img{transform:scale(1.05)}
+  .pergola-zoom{position:absolute;right:10px;bottom:10px;z-index:2;width:30px;height:30px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;background:rgba(245,242,236,.92);color:var(--pine);
+    opacity:0;transform:translateY(4px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+  .pergola-shot:hover .pergola-zoom,.pergola-shot:focus-visible .pergola-zoom{opacity:1;transform:none}
+
+  /* portfolio */
+  .portfolio-grid{columns:4;column-gap:16px}
+  .tile{position:relative;break-inside:avoid;margin:0 0 16px;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--bone-2)}
+  .tile img{width:100%;height:auto;transition:transform .7s var(--ease),filter .4s}
+  .tile:hover img{transform:scale(1.04);filter:brightness(.92)}
+  .tile::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(21,26,22,.06);border-radius:18px;pointer-events:none}
+  .hidden-tile{display:none}
+
+  /* videos */
+  .videos{background:var(--white);border-radius:48px;padding:0}
+  .video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .video-card{position:relative;border-radius:18px;overflow:hidden;background:#0b0f0d;cursor:pointer;aspect-ratio:16/10;display:flex;align-items:flex-end}
+  .video-card .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .4s}
+  .video-card:hover .thumb{opacity:.75}
+  .video-card .play{position:relative;z-index:2;width:52px;height:52px;border-radius:50%;background:rgba(169,129,82,.92);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:012px 30px -14px rgba(0,0,0,.6);margin:0014px 14px;transition:.3s;flex:0 0 auto}
+  .video-card:hover .play{transform:scale(1.1);background:#fff}
+  .video-card .meta{position:relative;z-index:2;padding:14px 14px 14px;font-size:12.5px;color:rgba(245,242,236,.85);line-height:1.35;letter-spacing:-.01em}
+  .video-card .meta b{display:block;font-size:14px;color:#fff;margin-bottom:2px}
+  .video-modal{position:fixed;inset:0;z-index:170;background:rgba(10,14,12,.96);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+  .video-modal.open{opacity:1;pointer-events:auto}
+  .video-modal video{width:100%;max-width:1180px;max-height:90vh;border-radius:18px;box-shadow:0 40px90px -40px rgba(0,0,0,.8)}
+  .video-modal .close{position:absolute;top:24px;right:24px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25)}
+  .video-modal .close:hover{background:rgba(255,255,255,.22)}
+  .video-modal .close--bottom{top:auto;bottom:24px;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35)}
+  .video-modal .close--bottom:hover{background:rgba(255,255,255,.28)}
+  @media (max-width:1360px){
+    .nav a{padding:9px 9px;font-size:13.5px}
+  }
+  @media (max-width:1080px){
+    .video-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:720px){
+    .video-grid{grid-template-columns:1fr;gap:12px}
+    .videos{border-radius:30px 30px 0 0}
+  }
+
+  /* about */
+  .about{border-radius:48px;border:1px solid rgba(169,129,82,.18);
+    background:linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(253,250,244,.70) 55%, rgba(246,241,231,.72) 100%);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+  .about-lead{font-size:clamp(19px,1.9vw,24px);line-height:1.45;letter-spacing:-.015em;margin-bottom:22px}
+  .about-claim{position:relative;font-size:clamp(20px,2.1vw,27px);line-height:1.3;letter-spacing:-.02em;font-weight:600;color:var(--pine);margin:0 0 18px;padding-left:16px}
+  .about-claim::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--brass),var(--sage))}
+  .about-text p{color:var(--muted);font-size:15.5px;margin-bottom:14px;max-width:52ch}
+  .about-age{font-size:15px;line-height:1.55;color:var(--ink);margin:0 0 18px;max-width:52ch}
+  .about-age b{font-weight:600;color:var(--pine);white-space:nowrap}
+  .about-legal{margin:16px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted);letter-spacing:.01em}
+  .about-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;border-top:1px solid var(--line);margin-top:36px}
+  .about-stats .stat{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 20px 20px 0}
+  .about-stats .stat:last-child,.about-stats .stat:nth-child(2){border-right:0}
+  .about-stats .stat b{font-size:clamp(22px,2.2vw,28px)}
+  .about-stats .stat small{max-width:none;font-size:12px}
+  .events{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .events li{display:grid;grid-template-columns:42px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .events .n{font-size:11.5px;letter-spacing:.12em;color:var(--brass)}
+  .events span{font-size:15.5px}
+  .events small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+
+  /* reviews */
+  .reviews{background:linear-gradient(180deg,var(--bone-2),var(--bone))}
+  .rating-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:22px 0 10px}
+  .rating-big{display:flex;align-items:center;gap:14px;background:var(--white);border-radius:18px;padding:12px 18px;box-shadow:var(--shadow-soft)}
+  .rating-big b{font-size:34px;letter-spacing:-.04em;line-height:1}
+  .rating-big .stars svg{width:14px;height:14px}
+  .rating-big small{font-size:12px;color:var(--muted);display:block;margin-top:3px}
+  .source-link{font-size:13.5px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:4px}
+  .source-link:hover{color:var(--pine)}
+  .review-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+  @media (max-width:1279px){.review-grid{grid-template-columns:repeat(3,1fr)}}
+  .review{background:var(--card);border:1px solid rgba(31,46,38,.08);border-radius:18px;padding:17px 17px 15px;display:flex;flex-direction:column;gap:9px;align-self:start}
+  .review .mark{font-family:Georgia,serif;font-size:30px;line-height:.6;color:var(--sage);height:13px}
+  .review p{font-size:13px;line-height:1.55;color:var(--ink);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;min-height:6.2em}
+  .review p.clamp6{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .review.expanded{position:relative;z-index:6;overflow:visible;min-height:150px}
+  .review.expanded p{position:absolute;top:104%;left:-1px;right:-1px;margin:0;max-height:44vh;overflow-y:auto;-webkit-line-clamp:unset;display:block;min-height:0;z-index:7;box-shadow:0 14px 34px rgba(31,46,38,.18);background:var(--card);padding:10px 14px;border-radius:12px}
+  .review.expanded footer{position:relative;z-index:8}
+  .review .read-more.is-empty{visibility:hidden;pointer-events:none}
+  .review .read-more{align-self:flex-start;margin-top:-2px;font-size:12px;color:var(--brass);font-weight:600;padding:0;border-bottom:1px solid currentColor;line-height:1.3}
+  .review footer{margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:2px}
+  .avatar{width:30px;height:30px;border-radius:50%;background:var(--pine);color:var(--bone);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;flex:0 0 auto}
+  .review footer b{font-size:12.5px;display:block;line-height:1.2}
+  .review footer small{font-size:11px;color:var(--muted)}
+  .review .rate{margin-left:auto;font-size:11px;font-weight:700;color:var(--pine);background:rgba(135,149,127,.18);border-radius:7px;padding:3px 6px}
+  .review-hidden{display:none}
+
+  /* contacts */
+  .contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .contact-main h2{font-size:clamp(28px,3.2vw,42px);margin-bottom:16px}
+  .contact-main p{color:var(--muted);max-width:44ch;margin-bottom:26px}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .contact-lines{display:grid;gap:14px}
+  .contact-line{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--white);border-radius:16px;border:1px solid rgba(31,46,38,.07);transition:transform .3s var(--ease),box-shadow .3s}
+  .contact-line:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+  .contact-line svg{width:19px;height:19px;color:var(--brass);flex:0 0 auto;margin-top:3px}
+  .contact-line small{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .contact-line b{font-size:15.5px;font-weight:600}
+  .offices{display:grid;gap:14px}
+  .office{background:var(--white);border-radius:20px;padding:22px;border:1px solid rgba(31,46,38,.07)}
+  .office .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:700;display:block;margin-bottom:8px}
+  .office h3{font-size:16.5px;margin-bottom:6px}
+  .office p{font-size:13.5px;color:var(--muted);line-height:1.55}
+  .office a{color:var(--ink);border-bottom:1px solid var(--line-strong)}
+  .office a:hover{color:var(--brass)}
+
+  /* form */
+  .request{margin-top:0;padding:0 0 96px}
+  .request-card{background:var(--pine);border-radius:36px;padding:clamp(26px,4vw,54px);color:var(--bone);display:grid;grid-template-columns:1fr 1fr;gap:48px;position:relative;overflow:hidden}
+  .request-card::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,122,.18),transparent 65%);right:-120px;top:-160px;pointer-events:none}
+  .request-card h2{font-size:clamp(26px,3vw,38px);margin-bottom:14px}
+  .request-card p{color:rgba(245,242,236,.66);font-size:15px;max-width:38ch}
+  .request-card .mini{margin-top:26px;font-size:12.5px;color:rgba(245,242,236,.5);line-height:1.6}
+  .form{display:grid;gap:12px;align-content:start}
+  .field{display:grid;gap:6px}
+  .field label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,242,236,.55)}
+  .field input,.field textarea{background:rgba(245,242,236,.08);border:1px solid rgba(245,242,236,.18);border-radius:12px;padding:13px 15px;color:var(--bone);font-size:15px;transition:border .25s,background .25s}
+  .field input::placeholder,.field textarea::placeholder{color:rgba(245,242,236,.35)}
+  .field input:focus,.field textarea:focus{outline:none;border-color:rgba(201,168,122,.8);background:rgba(245,242,236,.12)}
+  .field.invalid input,.field.invalid textarea{border-color:#D98A6A}
+  .field .err{font-size:11.5px;color:#F0B49A;display:none}
+  .field.invalid .err{display:block}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:rgba(245,242,236,.55);line-height:1.5}
+  .consent input{margin-top:2px;width:16px;height:16px;accent-color:#C9A87A}
+  .consent a{text-decoration:underline;text-underline-offset:3px;color:rgba(245,242,236,.8)}
+  .form .btn{background:var(--bone);color:var(--pine);border-color:var(--bone);justify-self:start;margin-top:4px}
+  .form .btn:hover{background:#fff}
+  .form-status{font-size:13px;color:#C9A87A;min-height:18px}
+  .request-phone{margin-top:22px;display:flex;flex-direction:column;gap:3px}
+  .request-phone a{font-size:19px;font-weight:600;color:var(--bone);letter-spacing:-.01em}
+  .request-phone a:hover{color:#C9A87A}
+  .request-phone span{font-size:12px;color:rgba(245,242,236,.45)}
+
+  /* footer */
+  .footer{background:var(--pine);color:rgba(245,242,236,.72);padding:44px 0 28px;border-top:1px solid rgba(245,242,236,.08)}
+  .footer .brand-name{display:block}
+  .footer .brand-sub{display:block;margin-top:4px}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-bottom:30px;border-bottom:1px solid rgba(245,242,236,.1)}
+  .footer img{height:30px;filter:brightness(0) invert(1);opacity:.92}
+  .footer h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,242,236,.45);margin-bottom:14px;font-weight:600}
+  .footer a:hover{color:var(--bone)}
+  .footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:14px}
+  .footer .brand-text{font-size:13px;margin-top:10px;max-width:30ch;line-height:1.6;color:rgba(245,242,236,.5)}
+  .footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:20px;font-size:12px;color:rgba(245,242,236,.42);flex-wrap:wrap}
+  .footer-bottom a{text-decoration:underline;text-underline-offset:3px}
+  .socials{display:flex;gap:8px;margin-top:16px}
+  .socials a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(245,242,236,.2);display:flex;align-items:center;justify-content:center;transition:.25s}
+  .socials a:hover{background:rgba(245,242,236,.1);border-color:rgba(245,242,236,.4)}
+  .socials svg{width:16px;height:16px}
+
+  /* modal / dialog */
+  .modal{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:20px;
+    background:rgba(21,26,22,.45);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+  .modal.open{opacity:1;pointer-events:auto}
+  .modal-panel{background:var(--bone);border-radius:28px;max-width:980px;width:100%;max-height:90vh;overflow:auto;
+    transform:translateY(14px) scale(.99);transition:transform .35s var(--ease);box-shadow:0 40px 90px -40px rgba(0,0,0,.6)}
+  .modal.open .modal-panel{transform:none}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 26px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(245,242,236,.96);backdrop-filter:blur(8px);z-index:2}
+  .modal-head h2{font-size:19px;letter-spacing:-.01em}
+  .close{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--white)}
+  .close:focus-visible{outline-offset:2px}
+  .close:hover{background:rgba(31,46,38,.06)}
+  .close svg{width:17px;height:17px}
+  .modal-body{padding:26px}
+  .product-dialog{display:grid;grid-template-columns:1.02fr .98fr;gap:28px}
+  .product-dialog .pic{background:#fff;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3.3;position:relative}
+  .product-dialog .pic img{width:100%;height:100%;object-fit:contain;padding:12px;display:block}
+  .product-dialog .pic .thumb-nav{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;z-index:3;
+    padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.86);box-shadow:0 1px 5px rgba(31,46,38,.14)}
+  .product-dialog .pic .thumb-nav button{width:24px;height:5px;border-radius:3px;border:0;background:rgba(31,46,38,.45);padding:0;cursor:pointer;
+    transition:width .25s var(--ease),background .2s}
+  .product-dialog .pic .thumb-nav button svg{display:none}
+  .product-dialog .pic .thumb-nav button:hover{background:rgba(31,46,38,.58)}
+  .product-dialog .pic .thumb-nav button.active{width:34px;background:var(--pine)}
+  .product-dialog .pic .thumbs{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:7px;z-index:3}
+  .product-dialog .pic .thumbs button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(31,46,38,.25);background:rgba(245,242,236,.9);padding:0;overflow:hidden;cursor:pointer;transition:.2s}
+  .product-dialog .pic .thumbs button:hover{border-color:var(--brass)}
+  .product-dialog .pic .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+  .product-dialog .pic .counter{position:absolute;top:10px;left:10px;background:rgba(31,46,38,.78);color:#fff;font-size:11px;letter-spacing:.06em;padding:5px 9px;border-radius:999px;z-index:3}
+  .dialog-thumbs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .dialog-thumbs .thumb{width:64px;height:52px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:4px;transition:.2s;overflow:hidden}
+  .dialog-thumbs .thumb:hover{border-color:var(--pine);transform:translateY(-1px)}
+  .dialog-thumbs .thumb.active{border-color:var(--brass);border-width:2px}
+  .dialog-thumbs .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .dialog-meta{margin-top:16px;font-size:13.5px;color:var(--muted);line-height:1.55}
+  .dialog-meta b{color:var(--ink)}
+  .dialog-meta ul{margin:8px 0 0 18px;padding:0}
+  .dialog-meta li{margin-bottom:3px}
+  .product-dialog h3{font-size:clamp(20px,2vw,26px);margin-bottom:6px}
+  .product-dialog .sub{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:700;margin-bottom:16px}
+  .spec-table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:14px}
+  .spec-table td{padding:9px 0;border-bottom:1px dotted var(--line-strong);vertical-align:baseline}
+  .spec-table td:first-child{color:var(--muted)}
+  .spec-table td:last-child{text-align:right;font-weight:600}
+  .spec-table tr:last-child td{border-bottom:0}
+  .dialog-price{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:6px}
+  .dialog-price b{font-size:26px;letter-spacing:-.02em}
+  .dialog-price small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .catalog-list{display:grid;gap:12px}
+  .catalog-item{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--white);transition:.25s}
+  .catalog-item:hover{border-color:var(--pine);transform:translateY(-2px)}
+  .catalog-item .ic{width:42px;height:42px;border-radius:12px;background:rgba(31,46,38,.06);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .catalog-item .ic svg{width:19px;height:19px;color:var(--pine)}
+  .catalog-item b{display:block;font-size:15px}
+  .catalog-item small{color:var(--muted);font-size:12.5px}
+  .catalog-item .arrow{margin-left:auto;color:var(--muted)}
+  .form--light .field label{color:var(--muted)}
+  .form--light .field input,.form--light .field textarea{background:#fff;border-color:var(--line);color:var(--ink)}
+  .form--light .field input::placeholder,.form--light .field textarea::placeholder{color:#9AA098}
+  .form--light .field input:focus,.form--light .field textarea:focus{border-color:var(--pine);background:#fff}
+  .form--light .field.invalid input,.form--light .field.invalid textarea{border-color:#C0654A}
+  .form--light .field .err{color:#B4543A}
+  .form--light .consent{color:var(--muted)}
+  .form--light .consent a{color:var(--pine)}
+  .form--light .form-status{color:var(--brass)}
+  .form--light .btn{background:var(--pine);color:var(--bone);border-color:var(--pine);justify-self:start;margin-top:4px}
+  .form--light .btn:hover{background:var(--pine-2);color:var(--bone)}
+  .hint{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.55}
+
+  /* lightbox */
+  .lightbox{position:fixed;inset:0;z-index:160;background:rgba(15,19,16,.94);display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .3s}
+  .lightbox.open{opacity:1;pointer-events:auto}
+  .lightbox img{max-width:90vw;max-height:84vh;border-radius:14px;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.24);color:#fff;display:flex;align-items:center;justify-content:center;transition:.25s}
+  .lb-btn:hover{background:rgba(255,255,255,.12)}
+  .lb-btn svg{width:20px;height:20px}
+  .lb-close{top:22px;right:22px}
+  .lb-prev{left:22px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:22px;top:50%;transform:translateY(-50%)}
+  .lb-count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:13px;letter-spacing:.08em}
+
+  /* mobile menu */
+  .mobile-menu{position:fixed;inset:0;z-index:130;background:var(--bone);padding:88px 24px 32px;display:flex;flex-direction:column;
+    transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);overflow:auto}
+  .mobile-menu.open{opacity:1;transform:none;pointer-events:auto}
+  .mobile-menu nav{display:grid;gap:4px;border-top:1px solid var(--line)}
+  .mobile-menu a.m-link{padding:16px 0;border-bottom:1px solid var(--line);font-size:20px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center}
+  .mobile-menu a.m-link span{font-size:12px;color:var(--muted);letter-spacing:.1em}
+  .mobile-menu .contacts{margin-top:28px;display:grid;gap:10px;font-size:15px}
+  .mobile-menu .btn{margin-top:18px;justify-self:start}
+
+  .to-top{position:fixed;right:20px;bottom:20px;z-index:90;width:46px;height:46px;border-radius:50%;background:var(--pine);color:var(--bone);
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-soft);opacity:0;transform:translateY(10px);pointer-events:none;transition:.3s}
+  .to-top.show{opacity:1;transform:none;pointer-events:auto}
+  .to-top svg{width:18px;height:18px}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:1080px){
+    .nav{display:none}
+    .header-phone{display:none}
+    .burger{display:flex}
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .hero{padding-top:112px}
+    .hero-media .frame{aspect-ratio:16/10}
+    .rating-card{left:auto;right:14px;bottom:14px}
+    .cat-grid{grid-template-columns:repeat(3,1fr)}
+    .product-grid{grid-template-columns:repeat(3,1fr)}
+    .eng-grid,.about-grid,.contacts-grid,.request-card{grid-template-columns:1fr;gap:34px}
+    .section-head{grid-template-columns:1fr;gap:16px;align-items:start}
+    .portfolio-grid{columns:3}
+    .review-grid{grid-template-columns:repeat(2,1fr)}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .stat{border-bottom:1px solid var(--line);padding-right:18px}
+    .stat:nth-child(3),.stat:nth-child(4){border-bottom:0}
+    .pergola-strip{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:560px){
+    .header-actions .btn{display:none}
+    .header-call{display:flex}
+  }
+  @media (max-width:720px){
+    section{padding:68px 0}
+    .container{width:calc(100% - 32px)}
+    .header{height:66px}
+    .brand-sub{display:none}
+    .brand-name{font-size:17px;letter-spacing:.22em}
+    .hero{padding-top:98px}
+    .hero h1{font-size:clamp(34px,9vw,44px)}
+    .hero-actions .btn{flex:1 1 auto}
+    .hero-stats{margin-top:40px}
+    .cat-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .cat-card{aspect-ratio:3/3.4}
+    .product-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .product .pname{font-size:14px}
+    .product .price{font-size:15.5px}
+    .product .more{display:none}
+    .product .pname{overflow-wrap:anywhere}
+    .search{flex:1 1 100%}
+    .portfolio-grid{columns:2;column-gap:10px}
+    .tile{margin-bottom:10px;border-radius:14px}
+    .review-grid{grid-template-columns:1fr}
+    .product-dialog{grid-template-columns:1fr}
+    .modal{padding:0}
+    .modal-panel{border-radius:22px 22px 0 0;max-height:94vh;align-self:flex-end}
+    .footer-grid{grid-template-columns:1fr}
+    .catalog{border-radius:30px 30px 0 0}
+    .eng,.about{border-radius:30px}
+    .eng-inner{padding:64px 0}
+    .lb-prev{left:10px}.lb-next{right:10px}
+    .lb-btn{width:42px;height:42px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+  .product-dialog,.product-dialog>*{min-width:0}
+  .palette{margin:2px 0 14px;min-width:0}
+  .palette>b{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:600}
+  .palette-row{margin:0 0 10px}
+  .palette-row>span{display:block;font-size:11.5px;line-height:1.25;color:var(--ink);opacity:.7;margin-bottom:6px}
+  .swatches{display:flex;flex-wrap:wrap;gap:7px 18px}
+  .swatch{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;line-height:1;color:var(--ink)}
+  .swatch b{font-weight:500;letter-spacing:-.01em}
+  .swatch-dot{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;font-weight:600;color:#1F2E26;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .swatch-dot.is-dark{color:#fff}
+  .swatch-dot.is-terrazzo{background:#FBF8F2;background-image:radial-gradient(#2B2B2B 1px,transparent 1.1px),radial-gradient(#C9C3B6 1px,transparent 1.1px);background-size:6px 6px,6px 6px;background-position:0 0,3px 3px}
+  .palette-hint{font-size:11.5px;color:var(--muted);margin:0 0 14px}
+  /* advantages */
+  .adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .adv{background:var(--card);padding:28px 26px 30px}
+  .adv .num{display:block;font-size:11px;letter-spacing:.16em;color:var(--brass);font-weight:600;margin-bottom:14px}
+  .adv h3{font-size:17px;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
+  .adv p{color:var(--muted);font-size:14px;line-height:1.55;margin:0}
+  @media (max-width:980px){.adv-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){.adv-grid{grid-template-columns:1fr}.adv{padding:22px 20px 24px}}
+
+  /* guarantee */
+  .guarantee{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;background:var(--pine);color:var(--bone);border-radius:40px;padding:56px 52px}
+  .guarantee .kicker{color:rgba(245,242,236,.55)}
+  .guarantee h2{color:var(--bone);margin:10px 0 16px}
+  .guarantee p{color:rgba(245,242,236,.72);font-size:15px;line-height:1.6;margin:0 0 12px;max-width:56ch}
+  .guarantee-quote{font-size:19px;line-height:1.45;color:var(--bone) !important;font-style:italic;margin-bottom:16px !important}
+  .guarantee b{color:var(--bone)}
+  .guarantee-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(245,242,236,.18);border-radius:18px;overflow:hidden;align-self:start}
+  .guarantee-facts div{background:var(--pine);padding:22px 20px}
+  .guarantee-facts b{display:block;font-size:34px;line-height:1;letter-spacing:-.03em;margin-bottom:8px;color:var(--bone)}
+  .guarantee-facts small{font-size:12px;line-height:1.45;color:rgba(245,242,236,.62);display:block}
+  @media (max-width:900px){.guarantee{grid-template-columns:1fr;gap:28px;padding:34px 24px;border-radius:28px}}
+  @media (max-width:520px){.guarantee-facts b{font-size:26px}.guarantee-facts div{padding:16px 14px}}
+
+  /* faq */
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;padding:20px 44px 20px 0;position:relative;font-size:16.5px;line-height:1.4;font-weight:500;letter-spacing:-.01em}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"";position:absolute;right:8px;top:50%;width:12px;height:12px;margin-top:-8px;border-right:1.6px solid var(--ink);border-bottom:1.6px solid var(--ink);transform:rotate(45deg);transition:transform .25s var(--ease)}
+  .faq details[open] summary::after{transform:rotate(225deg);margin-top:-4px}
+  .faq details p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 22px;max-width:72ch}
+
+  /* visibility */
+  .vis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .vis-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 28px 24px;transition:border-color .25s var(--ease),transform .25s var(--ease)}
+  .vis-card:hover{border-color:var(--brass);transform:translateY(-2px)}
+  .vis-tag{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .vis-card h3{font-size:19px;line-height:1.3;letter-spacing:-.015em;margin:0 0 10px}
+  .vis-card p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 18px}
+  .vis-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--pine);font-weight:500}
+  .vis-link svg{width:14px;height:14px;transition:transform .2s var(--ease)}
+  .vis-card:hover .vis-link svg{transform:translate(2px,-2px)}
+  .vis-note{margin:18px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+  @media (max-width:860px){.vis-grid{grid-template-columns:1fr}.vis-card{padding:22px 20px}}
+
+  /* rating stars + distribution */
+  .rating-value{color:var(--pine);font-weight:600}
+  .stars--rated{position:relative;display:inline-flex}
+  .stars--rated>svg{color:#dcd8d0}
+  .stars-fill{position:absolute;left:0;top:0;display:flex;gap:inherit;overflow:hidden;width:var(--pct);color:var(--brass);pointer-events:none}
+  .stars-fill svg{flex:none}
+  .rating-dist{display:grid;gap:5px;margin-top:14px;max-width:330px}
+  .dist-row{display:grid;grid-template-columns:14px 1fr 26px;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
+  .dist-num{text-align:right;font-variant-numeric:tabular-nums}
+  .dist-bar{display:block;height:7px;border-radius:4px;background:rgba(31,46,38,.1);overflow:hidden}
+  .dist-bar i{display:block;height:100%;background:var(--brass);border-radius:4px}
+  .rating-dist small{font-size:11px;color:var(--muted);margin-top:2px}
+  @media (max-width:620px){.rating-dist{max-width:100%}}
+
+  .socials img{width:16px;height:16px;display:block;border-radius:4px}
+  .socials a[aria-label="ВКонтакте"]{color:#0A7CFF}
+  .socials a[aria-label="Telegram"]{color:#2AABEE}
+  .socials a[aria-label="Instagram"]{color:#E1306C}
+  .socials a[aria-label="ВКонтакте"]:hover{background:rgba(10,124,255,.12);border-color:rgba(10,124,255,.5)}
+  .socials a[aria-label="Telegram"]:hover{background:rgba(42,171,238,.12);border-color:rgba(42,171,238,.5)}
+  .socials a[aria-label="Instagram"]:hover{background:rgba(225,48,108,.12);border-color:rgba(225,48,108,.5)}
+
+  .socials--on-light a{border-color:rgba(31,46,38,.16)}
+  .socials--on-light a:hover{background:rgba(31,46,38,.06);border-color:rgba(31,46,38,.32)}
+  .about-socials{display:flex;align-items:center;gap:14px;margin-top:18px;font-size:12.5px;color:var(--muted)}
+  .about-socials .socials{margin-top:0}
+  .footer-socials{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 0;border-top:1px solid rgba(245,242,236,.16);margin-top:34px;font-size:12.5px;color:rgba(245,242,236,.55)}
+  .footer-socials .socials{margin-top:0}
+  @media (max-width:620px){.about-socials{flex-direction:column;align-items:flex-start;gap:10px}.footer-socials{flex-direction:column;align-items:flex-start;gap:12px}}
+  .boot-warn{position:relative;z-index:300;background:#A98152;color:#1F2E26;font-size:14px;line-height:1.45;padding:14px 20px;text-align:center}
+  .boot-warn code{background:rgba(255,255,255,.35);padding:1px 5px;border-radius:4px;font-size:13px}
+  /* подложка секций: единый фон страницы, без плашек */
+  .about,#advantages,#visibility,#contacts{position:relative;overflow:hidden}
+  .about>.container,#advantages>.container,#visibility>.container,#contacts>.container{position:relative;z-index:1}
+  /* график работы */
+  .contact-line--hours{pointer-events:none}
+  .contact-line--hours b{display:block}
+  .work-status{display:block;margin-top:5px;font-style:normal;font-size:12.5px;letter-spacing:.01em;color:var(--muted)}
+  .work-status.is-open{color:#3d6b47}
+  .work-status.is-open::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#4b8a58;margin-right:6px;vertical-align:1px}
+  .work-status.is-closed{color:#8a5a4a}
+  .work-status.is-closed::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#b06a52;margin-right:6px;vertical-align:1px}
+  .office-hours{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);line-height:1.55}
+  .footer-hours{color:rgba(245,242,236,.55)}
+  /* схема проезда вместо внешнего виджета */
+  .map-frame{position:relative;flex:1;min-height:340px;overflow:hidden;background:#EFEADD}
+  .map-art{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+  .map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;background:transparent}
+  .map-frame.is-ready iframe{opacity:1}
+  .map-frame.is-ready .map-art,.map-frame.is-ready .map-chip{display:none}
+  .map-chip{position:absolute;left:16px;bottom:16px;z-index:2;max-width:290px;background:rgba(251,249,245,.95);
+    border:1px solid rgba(31,46,38,.1);border-radius:12px;padding:10px 13px;display:flex;flex-direction:column;gap:2px;
+    box-shadow:0 10px 24px -18px rgba(21,26,22,.5)}
+  .map-chip b{font-size:13.5px;line-height:1.25;color:var(--ink)}
+  .map-chip span{font-size:11.5px;color:var(--muted)}
+  .map-card .source-link{margin:14px 18px 16px}
+  /* стрелки галереи в карточке товара */
+  .product-dialog .pic .nav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:40px;height:40px;
+    border-radius:50%;border:1px solid rgba(31,46,38,.14);background:#fff;color:var(--pine);
+    box-shadow:0 2px 10px rgba(31,46,38,.16);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;opacity:1;transition:opacity .25s var(--ease),background .2s,transform .2s var(--ease)}
+  .product-dialog .pic .nav-btn svg{width:17px;height:17px;display:block}
+  .product-dialog .pic .nav-prev{left:12px}
+  .product-dialog .pic .nav-next{right:12px}
+  .product-dialog .pic:hover .nav-btn,.product-dialog .pic .nav-btn:focus-visible{opacity:1}
+  .product-dialog .pic .nav-btn:hover{background:var(--bone);box-shadow:0 4px 14px rgba(31,46,38,.22)}
+  .product-dialog .pic .nav-prev:hover{transform:translateY(-50%) translateX(-2px)}
+  .product-dialog .pic .nav-next:hover{transform:translateY(-50%) translateX(2px)}
+  .product-dialog .pic .nav-btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+  @media (hover:none){.product-dialog .pic .nav-btn{opacity:1}}
+  /* единый фон страницы: секции не заливают своими плашками */
+  .catalog,.reviews{background:transparent;border-radius:0}
+  .videos{background:transparent;border-radius:0}
+  .about{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Производственная компания «Армаф»","description":"Производство изделий для благоустройства: скамейки, урны, вазоны, амфоры, ограничители движения. Собственное производство в Севастополе.","image":"assets/img/portfolio-01.jpg","email":"armafblago@gmail.com","telephone":["+7 978 264 74 40","+7 978 540 87 36"],"address":{"@type":"PostalAddress","streetAddress":"Камышовое шоссе, 14Б/1","addressLocality":"Севастополь","addressCountry":"RU"},"areaServed":"RU","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:00"}],"sameAs":["https://vk.ru/armaf.blago","https://t.me/armaf_blago","https://max.ru/armaf_blago"],"makesOffer":{"@type":"OfferCatalog","name":"Изделия для благоустройства","numberOfItems":85}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="progress" id="progress"></div>
+
+<header class="header" id="header">
+  <div class="container">
+<a class="brand" href="#top" aria-label="АРМАФ — на главную">
+      <span class="brand-name">АРМАФ</span>
+      <span class="brand-sub">производственная компания</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#videos">Видео</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#advantages">Почему мы</a>
+      <a href="#engineering">Проектирование</a>
+      <a href="#portfolio">Проекты</a>
+      <a href="#about">О компании</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href="tel:+79782647440">+7 (978) 264 74 40</a>
+      <button class="btn btn--sm" type="button" data-open-request>Оставить заявку</button>
+      <a class="header-call" href="tel:+79782647440" aria-label="Позвонить: +7 (978) 264 74 40">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.6 3h2.2l1.4 4-1.9 1.4a12 12 0 006.3 6.3L16 12.8l4 1.4v2.2c0 1.4-1.1 2.6-2.5 2.6C10.4 19 5 13.6 5 6.5 5 5.1 5.7 3 6.6 3z"/></svg>
+      </a>
+      <button class="burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" inert aria-hidden="true">
+  <nav aria-label="Мобильная навигация">
+    <a class="m-link" href="#videos">Видео <span>7</span></a>
+    <a class="m-link" href="#catalog">Каталог <span>85</span></a>
+    <a class="m-link" href="#advantages">Почему мы</a>
+    <a class="m-link" href="#engineering">Проектирование</a>
+    <a class="m-link" href="#portfolio">Проекты</a>
+    <a class="m-link" href="#about">О компании</a>
+    <a class="m-link" href="#reviews">Отзывы <span>4.8</span></a>
+    <a class="m-link" href="#visibility">Вы можете нас видеть</a>
+    <a class="m-link" href="#contacts">Контакты</a>
+  </nav>
+  <div class="contacts">
+    <a href="tel:+79782647440">+7 (978) 264 74 40</a>
+    <a href="tel:+79785408736">+7 (978) 540 87 36</a>
+    <a href="mailto:armafblago@gmail.com">armafblago@gmail.com</a>
+  </div>
+  <button class="btn" type="button" data-open-request>Оставить заявку</button>
+</div>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-blueprint" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Производственное предприятие · Севастополь</span>
+          <h1>Бетон и металл, которые держат форму <em>города</em></h1>
+          <p class="hero-lead">Производим скамейки, урны, вазоны, амфоры и ограничители движения для парков, набережных и общественных пространств. Собственные цеха, три узла выпуска изделий из бетона и 25 лет опыта. Мы лучшие в своём деле — и каждый объект это подтверждает.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#catalog">
+              Смотреть каталог
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="btn btn--ghost" type="button" data-open-catalog>
+              Скачать каталог
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11M7 12l5 5 5-5M5 20h14"/></svg>
+            </button>
+          </div>
+          <div class="hero-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg>
+            Работаем с муниципальными заказчиками, архитекторами и дизайнерами · на рынке с 16 февраля 2001 года
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="frame">
+            <img class="hero-img active" src="assets/img/portfolio-01.jpg" alt="Скамейки и урны АРМАФ на городской набережной" width="1100" height="825" fetchpriority="high">
+            <img class="hero-img" src="assets/img/portfolio-07.jpg" alt="Бетонные вазоны и урны АРМАФ на объекте" width="1100" height="825" fetchpriority="high">
+            <img class="hero-img" src="assets/img/portfolio-13.jpg" alt="Скамейки АРМАФ в парке" width="1100" height="825" fetchpriority="high">
+            <img class="hero-img" src="assets/img/portfolio-19.jpg" alt="Изделия АРМАФ на набережной" width="1100" height="825" fetchpriority="high">
+            <div class="hero-dots" aria-hidden="true"></div>
+          </div>
+          <div class="rating-card">
+            <b>4.8</b>
+            <div>
+              <div class="stars" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.8 7-.9z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.8 7-.9z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.8 7-.9z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.8 7-.9z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.8 7-.9z"/></svg>
+              </div>
+              <small><b class="rating-value">из 5</b> на Яндекс.Картах<br>20 отзывов · 24 оценки</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>25 <span>лет</span></b><small>опыта производства изделий для благоустройства</small></div>
+        <div class="stat"><b>1500 <span>м²</span></b><small>производственных площадей</small></div>
+        <div class="stat"><b>2500 <span>м²</span></b><small>складских площадей</small></div>
+        <div class="stat"><b>3 <span>узла</span></b><small>производства изделий из бетона</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="advantages">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Почему АРМАФ</span>
+          <h2>Шесть причин, по которым нас выбирают</h2>
+        </div>
+        <p>Производство, проектирование и монтаж в одних руках — от заявки до акта выполненных работ. Отвечаем за изделие целиком, а не за отдельный этап.</p>
+      </div>
+      <div class="adv-grid reveal">
+        <article class="adv">
+          <span class="num">01</span>
+          <h3>Полный цикл на своих мощностях</h3>
+          <p>1500 м² производственных и 2500 м² складских площадей, 3 узла выпуска бетонных изделий. Каждый узел и стык — под нашим контролем.</p>
+        </article>
+        <article class="adv">
+          <span class="num">02</span>
+          <h3>Гарантийный сервис за 5 дней</h3>
+          <p>При гарантийном случае специалисты выезжают на объект или принимают решение по рекламации в течение 5 рабочих дней.</p>
+        </article>
+        <article class="adv">
+          <span class="num">03</span>
+          <h3>Проектирование под ландшафт</h3>
+          <p>Учитываем розу ветров, движение солнца и рельеф участка — изделие встаёт в среду, а не просто на свободное место.</p>
+        </article>
+        <article class="adv">
+          <span class="num">04</span>
+          <h3>Материалы для морского климата</h3>
+          <p>Защитные составы, устойчивые к морской соли, влажности и активному ультрафиолету: отборная древесина, сталь с порошковым окрашиванием, композиты.</p>
+        </article>
+        <article class="adv">
+          <span class="num">05</span>
+          <h3>Цвета по RAL</h3>
+          <p>Деревянные, бетонные и металлические элементы окрашиваются по палитрам производителя: RAL1001, RAL1034, RAL3007, RAL7004, RAL7016, терраццо.</p>
+        </article>
+        <article class="adv">
+          <span class="num">06</span>
+          <h3>Монтаж под ключ</h3>
+          <p>Выезд инженера, технический аудит, разметка, установка спецтехникой с мягкими стропами, герметизация и акт выполненных работ.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Что мы производим</span>
+          <h2>Пять направлений — от серийных изделий до авторских задач</h2>
+        </div>
+        <p>Лидеры в производстве изделий для благоустройства: лавочки, урны, кашпо и другие элементы инфраструктуры городской среды. Надёжный партнёр для муниципальных организаций, архитекторов и дизайнеров.</p>
+      </div>
+      <div class="capabilities reveal">
+        <div class="cap"><span class="num">01</span><h3>Изделия для благоустройства</h3><p>Скамейки, урны, кашпо, вазоны, ограничители движения.</p></div>
+        <div class="cap"><span class="num">02</span><h3>Архитектурные бетонные изделия</h3><p>Балюстрады, колоннады, фасадная архитектура.</p></div>
+        <div class="cap"><span class="num">03</span><h3>Стеклофибробетон</h3><p>Изделия фасадной архитектуры из стеклофибробетона.</p></div>
+        <div class="cap"><span class="num">04</span><h3>Архитектурный бетон</h3><p>Изделия с имитацией натурального камня.</p></div>
+        <div class="cap"><span class="num">05</span><h3>По техническому заданию</h3><p>Любые изделия по ТЗ заказчика: из бетона, стали, чугуна и дерева.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" style="padding-top:0">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Продукция</span>
+          <h2>Каталог изделий</h2>
+        </div>
+        <p>Семь категорий с ценами, габаритами и массой. Перголы и ротонды проектируем индивидуально — под конкретный объект и ландшафт.</p>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Цены и характеристики</span>
+          <h2>Выберите изделие</h2>
+        </div>
+        <p>Все позиции — из действующего каталога производителя. Габариты указаны в миллиметрах, масса — в килограммах.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips" role="tablist" aria-label="Категории товаров"></div>
+        <label class="search">
+          <span class="sr-only">Поиск по каталогу</span>
+          <input type="search" id="searchInput" placeholder="Поиск: FB01, вазон, урна…" autocomplete="off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        </label>
+        <div class="sort">
+          <span class="sort-cap">Сортировка</span>
+          <div class="sort-dd">
+            <button class="sort-btn" id="sortBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="sortMenu">
+              <span id="sortCurrent">по каталогу</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <ul class="sort-menu" id="sortMenu" role="listbox" aria-label="Сортировка товаров">
+              <li class="sort-opt is-active" role="option" data-value="default" aria-selected="true" tabindex="0"><span>по каталогу</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg></li>
+              <li class="sort-opt" role="option" data-value="price-asc" aria-selected="false" tabindex="0"><span>дешевле</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg></li>
+              <li class="sort-opt" role="option" data-value="price-desc" aria-selected="false" tabindex="0"><span>дороже</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg></li>
+              <li class="sort-opt" role="option" data-value="name" aria-selected="false" tabindex="0"><span>по названию</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-line">
+        <span id="resultCount">—</span>
+        <button class="chip" type="button" id="resetFilters" hidden>Сбросить фильтры</button>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <div class="more-wrap"><button class="btn btn--ghost" id="loadMore" type="button">Показать ещё</button></div>
+      <p class="price-note">Цены приведены по данным сайта <a href="https://armaf-blago.ru/" target="_blank" rel="noopener">armaf-blago.ru</a> на декабрь 2026 года. Стоимость и сроки изготовления уточняйте у менеджера: партии, цвета по RAL и монтаж считаются индивидуально.</p>
+    </div>
+  </section>
+
+  <section class="eng" id="engineering">
+    <div class="container eng-inner">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Проектирование и монтаж</span>
+          <h2>Нестандартные МАФы любой сложности</h2>
+        </div>
+        <p>От эскиза до готовой инженерной документации и смонтированного изделия. Берём на себя все этапы — от проверки основания до монтажа скрытых элементов.</p>
+      </div>
+      <div class="eng-grid">
+        <div class="eng-text reveal">
+          <p>Вам не нужно искать сторонних подрядчиков: мы отвечаем за изделие с момента заложения фундамента до момента затяжки последнего болта на объекте.</p>
+          <p>Проектируем и производим эксклюзивные перголы и ротонды, которые становятся смысловым центром пространства — от приватных террас и вилл до набережных и парковых зон.</p>
+          <div class="pergola-strip">
+            <button type="button" class="pergola-shot" data-pergola="0" aria-label="Открыть фото: Пергола АРМАФ на объекте"><img src="assets/img/pergola-1.jpg" alt="Пергола АРМАФ на объекте" loading="lazy"><span class="pergola-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M11 8v6M8 11h6"/></svg></span></button>
+            <button type="button" class="pergola-shot" data-pergola="1" aria-label="Открыть фото: Пергола АРМАФ на объекте"><img src="assets/img/pergola-2.jpg" alt="Пергола АРМАФ на объекте" loading="lazy"><span class="pergola-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M11 8v6M8 11h6"/></svg></span></button>
+            <button type="button" class="pergola-shot" data-pergola="2" aria-label="Открыть фото: Ротонда АРМАФ на объекте"><img src="assets/img/pergola-3.jpg" alt="Ротонда АРМАФ на объекте" loading="lazy"><span class="pergola-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M11 8v6M8 11h6"/></svg></span></button>
+            <button type="button" class="pergola-shot" data-pergola="3" aria-label="Открыть фото: Малые архитектурные формы АРМАФ"><img src="assets/img/pergola-4.jpg" alt="Малые архитектурные формы АРМАФ" loading="lazy"><span class="pergola-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M11 8v6M8 11h6"/></svg></span></button>
+          </div>
+          <p style="margin-top:30px"><a class="btn btn--light" href="#request" data-open-request>Обсудить проект
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a></p>
+        </div>
+        <div class="reveal">
+          <p class="eng-quote">«Надёжность, которая выходит за рамки гарантийного срока».</p>
+          <ol class="steps">
+            <li><span class="n">1</span><div><h3>Технический аудит</h3><p>Выезд инженера на объект, замер высотных отметок и анализ покрытия.</p></div></li>
+            <li><span class="n">2</span><div><h3>Технические решения</h3><p>Выбор типа монтажа, согласование узлов крепления, проектно-конструкторская документация.</p></div></li>
+            <li><span class="n">3</span><div><h3>Логистическое планирование</h3><p>График поставки, синхронизированный с готовностью площадки.</p></div></li>
+            <li><span class="n">4</span><div><h3>Разметка и позиционирование</h3><p>Привязка изделий к местности по ландшафтному проекту, выверка межосевых расстояний.</p></div></li>
+            <li><span class="n">5</span><div><h3>Бережная установка</h3><p>Специализированное грузоподъёмное оборудование с мягкими стропами.</p></div></li>
+            <li><span class="n">6</span><div><h3>Монтажные работы</h3><p>Сборка каждого узла с заводской точностью — без перекосов, зазоров и изъянов.</p></div></li>
+            <li><span class="n">7</span><div><h3>Герметизация и приёмка</h3><p>Декоративные заглушки, обработка стыков, финальная очистка и акт выполненных работ.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guarantee">
+    <div class="container">
+      <div class="guarantee reveal">
+        <div class="guarantee-main">
+          <span class="kicker">Гарантия и сопровождение</span>
+          <h2>Гарантийный сервис со скоростью 5 дней</h2>
+          <p class="guarantee-quote">«Надёжность, которая выходит за рамки гарантийного срока».</p>
+          <p>Качество МАФ проявляется через сезоны: под снегом, дождём и при высокой нагрузке. Сопровождение объекта для нас — не обязанность, а норма: оперативно реагируем на запросы, отвечаем за прочность конструкций и поддерживаем эстетику ваших проектов на протяжении всего цикла эксплуатации.</p>
+          <p>При возникновении гарантийного случая наши специалисты выезжают на объект или принимают решение по рекламации в течение <b>5 рабочих дней</b>.</p>
+        </div>
+        <div class="guarantee-facts">
+          <div><b>5</b><small>рабочих дней на решение по рекламации или выезд на объект</small></div>
+          <div><b>7</b><small>этапов монтажа — от аудита площадки до акта</small></div>
+          <div><b>3</b><small>узла производства бетона в Севастополе</small></div>
+          <div><b>85</b><small>позиций в каталоге с ценами и габаритами</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="videos" id="videos">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Видео с объектов</span>
+          <h2>Как это выглядит вживую</h2>
+        </div>
+        <p>Короткие ролики с производства и монтажа. Нажмите на карточку — видео откроется в плеере на полный экран.</p>
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Портфолио</span>
+          <h2>Изделия на реальных объектах</h2>
+        </div>
+        <p>Парки, набережные, спортивные комплексы и частные территории. Нажмите на фотографию, чтобы рассмотреть детали.</p>
+      </div>
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+      <div class="more-wrap"><button class="btn btn--ghost" id="portfolioMore" type="button">Показать ещё фото</button></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="kicker">О компании</span>
+          <h2 class="about-lead">Производственное предприятие с 25-летним опытом работы</h2>
+          <p class="about-claim">Мы лучшие в своём деле.</p>
+          <p class="about-age">Сегодня компания работает уже <b id="companyAge">25 лет, 9 месяцев и 22 дня</b> — с 16 февраля 2001 года.</p>
+          <div class="about-text">
+            <p>Лучшие в своём деле — не по нашим словам, а по объектам: наши скамейки, урны и вазоны стоят в парках, на набережных и спортивных комплексах по всей стране, и годами сохраняют вид.</p>
+            <p>Лидеры в производстве изделий для благоустройства — лавочек, урн, кашпо и других элементов инфраструктуры городской среды.</p>
+            <p>Надёжный партнёр для муниципальных организаций, архитекторов и дизайнеров: широкий ассортимент продукции высокого качества, собственные производственные и складские площади.</p>
+          </div>
+          <div class="hero-stats about-stats" style="margin-top:36px">
+            <div class="stat"><b>25 <span>лет</span></b><small>опыта</small></div>
+            <div class="stat"><b>1500 <span>м²</span></b><small>производство</small></div>
+            <div class="stat"><b>2500 <span>м²</span></b><small>склад</small></div>
+            <div class="stat"><b>3 <span>узла</span></b><small>выпуска бетона</small></div>
+          </div>
+          <p class="about-legal">ООО «Армаф» · ИНН 9201014031 · ОГРН 1149204042668 · зарегистрировано 16 февраля 2001 года</p>
+          <div class="about-socials">
+            <span>Мы в социальных сетях</span>
+            <div class="socials socials--on-light">
+            <a href="https://vk.ru/armaf.blago" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 17.6c-5 0-8-3.4-8.2-9.1h2.6c.1 4.2 2 6 3.5 6.3V8.5h2.5v3.6c1.4-.2 2.9-1.8 3.4-3.6h2.5c-.4 2.2-2 3.8-3.1 4.5 1.1.6 2.9 2 3.6 4.6h-2.7c-.5-1.7-1.9-3-3.7-3.2v3.2h-.4z"/></svg></a>
+            <a href="https://t.me/armaf_blago" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 4.5L2.9 11.6c-1 .4-1 1.7.1 2l4.4 1.4 1.7 5.1c.3.9 1.4 1.1 2 .4l2.4-2.6 4.6 3.4c.8.6 1.9.1 2.1-.9L22.4 5.7c.2-1-.7-1.7-1.4-1.2zM8.6 14.4l8.6-5.3-6.7 6.3-.3 3.2-1.6-4.2z"/></svg></a>
+            <a href="https://max.ru/armaf_blago" target="_blank" rel="noopener" aria-label="MAX — мессенджер"><img src="assets/img/max.svg" alt="" width="16" height="16"></a>
+            <a href="https://www.instagram.com/armafblago" target="_blank" rel="noopener nofollow" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/></svg></a>
+          </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <ul class="events">
+            <li><span class="n">01</span><span>Видео-визитка АРМАФ<small>О производстве и изделиях</small></span></li>
+            <li><span class="n">02</span><span>Союз архитекторов Севастополя<small>Профессиональное сообщество</small></span></li>
+            <li><span class="n">03</span><span>МАФы в парке Инкермана<small>Благоустройство парковой территории</small></span></li>
+            <li><span class="n">04</span><span>Спортивный комплекс в Алуште<small>Изделия для общественной территории</small></span></li>
+            <li><span class="n">05</span><span>Набережная в с. Андреевка<small>Малые архитектурные формы</small></span></li>
+            <li><span class="n">06</span><span>Конкурс российских брендов «Знай наших»<small>Участие</small></span></li>
+            <li><span class="n">07</span><span>«Семейные компании России» — Армаф<small>Участие</small></span></li>
+            <li><span class="n">08</span><span>«Крымский архитектурный форум 2026» — Армаф<small>Участие</small></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-head reveal" style="align-items:center">
+        <div>
+          <span class="kicker">Отзывы</span>
+          <h2>Что говорят заказчики</h2>
+          <div class="rating-head">
+            <div class="rating-big">
+              <b>4.8</b>
+              <div>
+                <div class="stars" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.8 7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.8 7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.8 7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.8 7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.8 7-.9z"/></svg>
+                </div>
+                <small>24 оценки · 20 отзывов на Яндекс.Картах</small>
+              </div>
+            </div>
+            <a class="source-link" href="https://yandex.com/maps/org/armaf/114119106098/reviews/" target="_blank" rel="noopener">
+              Первоисточник отзывов
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <div class="rating-dist" id="ratingDist" aria-label="Распределение оценок на Яндекс.Картах"></div>
+        </div>
+        <p style="max-width:44ch">Все 20 отзывов перенесены с карточки организации на Яндекс.Картах без изменений: тексты, имена и даты — как в источнике.</p>
+      </div>
+      <div class="review-grid" id="reviewGrid"></div>
+      <div class="more-wrap"><button class="btn btn--ghost" id="reviewsMore" type="button">Показать все 20 отзывов</button></div>
+    </div>
+  </section>
+
+  <section id="visibility">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Вы можете нас видеть</span>
+          <h2>АРМАФ в официальных реестрах и на витринах</h2>
+        </div>
+        <p>Компанию можно проверить по открытым источникам: витрина экспортёров Центра «Мой бизнес» и карточка контрагента в системе СТАР. Ссылки ведут на первоисточники.</p>
+      </div>
+      <div class="vis-grid reveal">
+        <a class="vis-card" href="https://export.mb92.ru/vitrina-eksporterov/ooo-armaf" target="_blank" rel="noopener">
+          <span class="vis-tag">Витрина экспортёров · Центр «Мой бизнес»</span>
+          <h3>ООО «Армаф» на портале export.mb92.ru</h3>
+          <p>Официальная карточка экспортёра Севастополя: предприятие организовано в феврале 2001 года, собственный цех металлообработки, столярный цех и сушильная камера для древесины, поставки в Турцию. Советскую площадь в Ялте полностью изготовили и смонтировали специалисты «Армаф».</p>
+          <span class="vis-link">export.mb92.ru
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </span>
+        </a>
+        <a class="vis-card" href="https://star-pro.ru/proverka-kontragenta/organization/1149204042668--ooo-armaf" target="_blank" rel="noopener">
+          <span class="vis-tag">Проверка контрагента · система СТАР</span>
+          <h3>Карточка организации: ИНН 9201014031</h3>
+          <p>Действующая организация, ОГРН 1149204042668, зарегистрирована 16.02.2001 — 25 лет на рынке. Микропредприятие, 15 автоматических проверок без негативных сведений, налоговая задолженность отсутствует. Контракты по 44-ФЗ: МБУ «ГОРОД» и МА Гагаринский муниципальный округ.</p>
+          <span class="vis-link">star-pro.ru
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </span>
+        </a>
+      </div>
+      <p class="vis-note">Реквизиты для договора: ООО «Армаф» · ИНН 9201014031 · КПП 920101001 · ОГРН 1149204042668 · 299014, Севастополь, Камышовое шоссе, 14Б/1.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">Частые вопросы</span>
+          <h2>Коротко о том, что спрашивают чаще всего</h2>
+        </div>
+        <p>Собрали ответы на вопросы, которые задают перед заказом. Если нужного нет — позвоните, разберёмся по вашему объекту.</p>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Можно заказать изделие по своим размерам?</summary>
+          <p>Да. Кроме серийных позиций каталога мы делаем изделия по техническому заданию заказчика — из бетона, стали, чугуна и дерева. Для нестандартных МАФов есть отдельное проектирование: от эскиза до проектно-конструкторской документации.</p>
+        </details>
+        <details>
+          <summary>Какие цвета доступны?</summary>
+          <p>Элементы окрашиваются по палитрам производителя: деревянные — RAL1001, RAL1034, RAL3007; бетонные — RAL7004, RAL7016 и терраццо; металлические — RAL7004, RAL7016 и металлические оттенки. Амфоры выпускаются в терракоте (RAL8004). Палитры показаны в карточке каждого изделия.</p>
+        </details>
+        <details>
+          <summary>Что входит в монтаж?</summary>
+          <p>Семь этапов: технический аудит площадки, разработка технических решений, логистическое планирование, разметка и позиционирование, бережная установка спецтехникой с мягкими стропами, монтажные работы и герметизация с подписанием акта.</p>
+        </details>
+        <details>
+          <summary>Что с гарантией?</summary>
+          <p>Гарантийный сервис со скоростью 5 дней: при гарантийном случае специалисты выезжают на объект или принимают решение по рекламации в течение 5 рабочих дней.</p>
+        </details>
+        <details>
+          <summary>Можно приехать и посмотреть изделия?</summary>
+          <p>Да, приезжайте на производство в Севастополь, Камышовое шоссе 14Б/1 — покажем изделия, материалы и палитры. Телефон для согласования визита: +7 (978) 264 74 40.</p>
+        </details>
+        <details>
+          <summary>Работаете с муниципальными заказчиками и архитекторами?</summary>
+          <p>Да. Мы работаем с муниципальными организациями, архитекторами и дизайнерами: есть опыт благоустройства парков, набережных и спортивных комплексов, а также участия в архитектурных форумах и конкурсах.</p>
+        </details>
+        <details>
+          <summary>Как получить каталог и цены?</summary>
+          <p>Все 85 позиций с ценами, габаритами и массой есть на этой странице в разделе «Каталог». Полные PDF-каталоги «New Age» и «Classic» открываются по кнопке «Скачать каталог»; расчёт по партии, цветам и монтажу делает менеджер.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+<section id="contacts">
+    <div class="container">
+      <div class="contacts-grid">
+        <div class="contact-main reveal">
+          <span class="kicker">Контакты</span>
+          <h2>Производство в Севастополе</h2>
+          <p>Приезжайте на производство, чтобы посмотреть изделия и материалы, или запросите расчёт по телефону.</p>
+          <div class="contact-actions">
+            <a class="btn" href="tel:+79782647440">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.6 3h2.2l1.4 4-1.9 1.4a12 12 0 006.3 6.3L16 12.8l4 1.4v2.2c0 1.4-1.1 2.6-2.5 2.6C10.4 19 5 13.6 5 6.5 5 5.1 5.7 3 6.6 3z"/></svg>
+              Позвонить
+            </a>
+            <a class="btn btn--ghost" href="mailto:armafblago@gmail.com">Написать на почту</a>
+          </div>
+          <div class="contact-lines">
+            <a class="contact-line" href="tel:+79782647440">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.6 3h2.2l1.4 4-1.9 1.4a12 12 0 006.3 6.3L16 12.8l4 1.4v2.2c0 1.4-1.1 2.6-2.5 2.6C10.4 19 5 13.6 5 6.5 5 5.1 5.7 3 6.6 3z"/></svg>
+              <span><small>Телефон</small><b>+7 (978) 264 74 40</b></span>
+            </a>
+            <a class="contact-line" href="tel:+79785408736">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.6 3h2.2l1.4 4-1.9 1.4a12 12 0 006.3 6.3L16 12.8l4 1.4v2.2c0 1.4-1.1 2.6-2.5 2.6C10.4 19 5 13.6 5 6.5 5 5.1 5.7 3 6.6 3z"/></svg>
+              <span><small>Телефон</small><b>+7 (978) 540 87 36</b></span>
+            </a>
+            <a class="contact-line" href="mailto:armafblago@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <span><small>E-mail</small><b>armafblago@gmail.com</b></span>
+            </a>
+            <div class="contact-line contact-line--hours">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+              <span><small>График работы</small><b>Пн–Пт 09:00–17:00, Сб 09:00–12:00</b><em class="work-status" id="workStatus">Вс — выходной</em></span>
+            </div>
+            <a class="contact-line" href="https://yandex.com/maps/org/armaf/114119106098/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span><small>Адрес производства</small><b>г. Севастополь, Камышовое шоссе 14Б/1</b></span>
+            </a>
+          </div>
+          <div class="socials" style="margin-top:22px">
+            <a href="https://vk.ru/armaf.blago" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 17.6c-5 0-8-3.4-8.2-9.1h2.6c.1 4.2 2 6 3.5 6.3V8.5h2.5v3.6c1.4-.2 2.9-1.8 3.4-3.6h2.5c-.4 2.2-2 3.8-3.1 4.5 1.1.6 2.9 2 3.6 4.6h-2.7c-.5-1.7-1.9-3-3.7-3.2v3.2h-.4z"/></svg></a>
+            <a href="https://t.me/armaf_blago" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 4.5L2.9 11.6c-1 .4-1 1.7.1 2l4.4 1.4 1.7 5.1c.3.9 1.4 1.1 2 .4l2.4-2.6 4.6 3.4c.8.6 1.9.1 2.1-.9L22.4 5.7c.2-1-.7-1.7-1.4-1.2zM8.6 14.4l8.6-5.3-6.7 6.3-.3 3.2-1.6-4.2z"/></svg></a>
+            <a href="https://max.ru/armaf_blago" target="_blank" rel="noopener" aria-label="MAX — мессенджер"><img src="assets/img/max.svg" alt="" width="16" height="16"></a>
+            <a href="https://www.instagram.com/armafblago" target="_blank" rel="noopener nofollow" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/></svg></a>
+          </div>
+<div class="offices reveal">
+          <div class="office">
+            <span class="tag">Основная площадка</span>
+            <h3>Севастополь</h3>
+            <p>Камышовое шоссе, 14Б/1<br>
+              <a href="tel:+79782647440">+7 (978) 264 74 40</a><br>
+              <a href="tel:+79785408736">+7 (978) 540 87 36</a><br>
+              <a href="mailto:armafblago@gmail.com">armafblago@gmail.com</a>
+            </p>
+            <p class="office-hours">Пн–Пт 09:00–17:00<br>Сб 09:00–12:00, Вс — выходной</p>
+          </div>
+          <div class="office">
+            <span class="tag">Представительство</span>
+            <h3>Москва</h3>
+            <p>ООО «Производственный Холдинг Каменный Стиль»<br>
+              Западная ул., с100, р.п. Новоивановское,<br>
+              ТЦ Можайский Двор, 2 этаж, павильон В30-1<br>
+              <a href="tel:+79857674707">+7 (985) 767 47 07</a><br>
+              <a href="mailto:ph-ks2024@mail.ru">ph-ks2024@mail.ru</a>
+            </p>
+          </div>
+          <div class="office">
+            <span class="tag">Представительство</span>
+            <h3>Симферополь</h3>
+            <p>Магазин «Вива Керамика»<br>
+              ул. Бородина, 12б<br>
+              <a href="tel:+79780817677">+7 (978) 081 76 77</a><br>
+              <a href="tel:+79781687810">+7 (978) 168 78 10</a>
+            </p>
+          </div>
+          <div class="map-card">
+            <div class="map-frame">
+              <svg class="map-art" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="420" fill="#EFEADD"/>
+                <path d="M-20 300 L660 240" stroke="#E2D9C6" stroke-width="34" fill="none"/>
+                <path d="M-20 300 L660 240" stroke="#D9CFB9" stroke-width="2" fill="none" stroke-dasharray="14 10"/>
+                <path d="M120 -20 L200 440" stroke="#E2D9C6" stroke-width="26" fill="none"/>
+                <path d="M420 -20 L470 440" stroke="#E2D9C6" stroke-width="18" fill="none"/>
+                <path d="M-20 110 L660 70" stroke="#E7DFCE" stroke-width="14" fill="none"/>
+                <path d="M300 -20 L320 440" stroke="#E7DFCE" stroke-width="10" fill="none"/>
+                <path d="M-20 370 L660 330" stroke="#E7DFCE" stroke-width="8" fill="none"/>
+                <rect x="470" y="120" width="180" height="120" rx="14" fill="#DDE5D7"/>
+                <rect x="20" y="180" width="90" height="90" rx="10" fill="#E6DFCE"/>
+                <circle cx="320" cy="210" r="46" fill="rgba(169,129,82,.12)"/>
+                <path d="M320 176c-11 0-20 9-20 20 0 15 20 34 20 34s20-19 20-34c0-11-9-20-20-20z" fill="#A98152"/>
+                <circle cx="320" cy="196" r="7" fill="#F5F2EC"/>
+              </svg>
+              <div class="map-chip"><b>Камышовое шоссе, 14Б/1</b><span>Севастополь, Гагаринский район</span></div>
+              <iframe data-map data-src="https://yandex.ru/map-widget/v1/?ll=33.5225%2C44.5586&z=12&pt=33.5225,44.5586,pm2rdm&theme=dark" width="100%" height="100%" frameborder="0" allowfullscreen="true"
+                loading="lazy" title="Яндекс.Карты — АРМАФ, Камышовое шоссе 14Б/1, Севастополь" referrerpolicy="no-referrer"></iframe>
+            </div>
+            <a class="source-link" href="https://yandex.com/maps/org/armaf/114119106098/" target="_blank" rel="noopener">Открыть на Яндекс.Картах</a>
+          </div>
+        </div>
+          
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="request" id="request">
+    <div class="container">
+      <div class="request-card">
+        <div>
+          <h2>Оставить заявку</h2>
+          <p>Напишите, что нужно изготовить. Мы уточним детали, предложим решение и рассчитаем стоимость.</p>
+          <p class="mini">Форма откроет ваш почтовый клиент с готовым письмом на armafblago@gmail.com — ничего не отправляется без вашего подтверждения.</p>
+          <p class="request-phone"><a href="tel:+79782647440">+7 (978) 264 74 40</a><span>Если почта не настроена — просто позвоните</span></p>
+        </div>
+        <form class="form" id="requestForm" novalidate>
+          <div class="field" id="f-name">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name">
+            <span class="err">Укажите имя — минимум 2 символа.</span>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___ __ __" autocomplete="tel">
+            <span class="err">Нужен номер телефона — не меньше 10 цифр.</span>
+          </div>
+          <div class="field" id="f-comment">
+            <label for="comment">Что нужно изготовить</label>
+            <textarea id="comment" name="comment" rows="3" placeholder="Например: 12 вазонов SF04 для набережной"></textarea>
+          </div>
+          <label class="consent">
+            <input type="checkbox" id="consent">
+            <span>Согласен с <a href="privacy.html">политикой обработки персональных данных</a> и условиями <a href="offer.html">публичной оферты</a>.</span>
+          </label>
+          <button class="btn" type="submit">Сформировать письмо</button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="brand-name" style="color:var(--bone);font-size:22px">АРМАФ</span>
+        <span class="brand-sub" style="color:rgba(245,242,236,.5)">производственная компания</span>
+        <p class="brand-text">Производственное предприятие в Севастополе. Изделия для благоустройства из бетона, металла и дерева.</p>
+      </div>
+      <div>
+        <h3>Каталог</h3>
+        <p style="font-size:12px;color:var(--muted)">85 позиций</p>
+        <ul>
+          <li><a href="#catalog" data-cat-link="bench-metal">Металлические скамейки</a></li>
+          <li><a href="#catalog" data-cat-link="bench-concrete">Бетонные скамейки</a></li>
+          <li><a href="#catalog" data-cat-link="urn-metal">Металлические урны</a></li>
+          <li><a href="#catalog" data-cat-link="urn-concrete">Бетонные урны</a></li>
+          <li><a href="#catalog" data-cat-link="vazon">Бетонные вазоны</a></li>
+          <li><a href="/limiters/">Ограничители движения</a></li>
+          <li><a href="/amphora/">Амфоры</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Компания</h3>
+        <ul>
+          <li><a href="#about">О компании</a></li>
+          <li><a href="#engineering">Проектирование</a></li>
+          <li><a href="#guarantee">Гарантия</a></li>
+          <li><a href="#faq">Вопросы и ответы</a></li>
+          <li><a href="#visibility">Вы можете нас видеть</a></li>
+          <li><a href="#portfolio">Проекты</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Связь</h3>
+        <ul>
+          <li><a href="tel:+79782647440">+7 (978) 264 74 40</a></li>
+          <li><a href="tel:+79785408736">+7 (978) 540 87 36</a></li>
+          <li><a href="mailto:armafblago@gmail.com">armafblago@gmail.com</a></li>
+          <li>Севастополь, Камышовое шоссе 14Б/1</li>
+          <li class="footer-hours">Пн–Пт 09:00–17:00, Сб 09:00–12:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-socials">
+      <span>Мы в социальных сетях</span>
+      <div class="socials">
+            <a href="https://vk.ru/armaf.blago" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 17.6c-5 0-8-3.4-8.2-9.1h2.6c.1 4.2 2 6 3.5 6.3V8.5h2.5v3.6c1.4-.2 2.9-1.8 3.4-3.6h2.5c-.4 2.2-2 3.8-3.1 4.5 1.1.6 2.9 2 3.6 4.6h-2.7c-.5-1.7-1.9-3-3.7-3.2v3.2h-.4z"/></svg></a>
+            <a href="https://t.me/armaf_blago" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 4.5L2.9 11.6c-1 .4-1 1.7.1 2l4.4 1.4 1.7 5.1c.3.9 1.4 1.1 2 .4l2.4-2.6 4.6 3.4c.8.6 1.9.1 2.1-.9L22.4 5.7c.2-1-.7-1.7-1.4-1.2zM8.6 14.4l8.6-5.3-6.7 6.3-.3 3.2-1.6-4.2z"/></svg></a>
+            <a href="https://max.ru/armaf_blago" target="_blank" rel="noopener" aria-label="MAX — мессенджер"><img src="assets/img/max.svg" alt="" width="16" height="16"></a>
+            <a href="https://www.instagram.com/armafblago" target="_blank" rel="noopener nofollow" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/></svg></a>
+          </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Производственная компания «Армаф». Цены и характеристики — по данным armaf-blago.ru.</span>
+      <span>
+        <a href="privacy.html">Политика обработки данных</a> ·
+        <a href="offer.html">Публичная оферта</a> ·
+        <a href="cookies.html">Cookie</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Наверх">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<!-- video modal -->
+<div class="video-modal" id="videoModal" inert role="dialog" aria-modal="true" aria-label="Просмотр видео">
+  <button class="close" type="button" data-video-close aria-label="Закрыть">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="close close--bottom" type="button" data-video-close aria-label="Закрыть">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <video id="videoPlayer" controls playsinline preload="metadata"></video>
+</div>
+<div class="modal" id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
+  <div class="modal-panel" style="max-width:620px">
+    <div class="modal-head">
+      <h2 id="catalogTitle">Скачать каталог изделий</h2>
+      <button class="close" type="button" data-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="catalog-list">
+        <a class="catalog-item" href="https://armaf-blago.ru/wp-content/uploads/2024/06/Армаф-каталог-от-23.10.pdf" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg></span>
+          <span><b>Каталог изделий «New Age»</b><small>PDF · версия от 23.10</small></span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="catalog-item" href="https://armaf-blago.ru/wp-content/uploads/2024/06/Армаф-каталог-коммерч.-от-31.05.2024.pdf" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></svg></span>
+          <span><b>Каталог изделий «Classic»</b><small>PDF · коммерческий, от 31.05.2024</small></span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+      <p class="hint">Файлы открываются с сайта производителя. Если ссылка не сработала, запросите каталог по телефону +7 (978) 264 74 40 или на armafblago@gmail.com.</p>
+    </div>
+  </div>
+</div>
+
+<!-- product modal -->
+<div class="modal" id="productModal" inert role="dialog" aria-modal="true" aria-labelledby="productTitle">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 id="productTitle">Изделие</h2>
+      <button class="close" type="button" data-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="productBody"></div>
+  </div>
+</div>
+
+<!-- request modal -->
+<div class="modal" id="requestModal" inert role="dialog" aria-modal="true" aria-labelledby="requestTitle">
+  <div class="modal-panel" style="max-width:560px">
+    <div class="modal-head">
+      <h2 id="requestTitle">Заявка на изделие</h2>
+      <button class="close" type="button" data-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form class="form form--light" id="modalForm" novalidate>
+        <div class="field" id="mf-name">
+          <label for="m-name">Имя</label>
+          <input id="m-name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name">
+          <span class="err">Укажите имя — минимум 2 символа.</span>
+        </div>
+        <div class="field" id="mf-phone">
+          <label for="m-phone">Телефон</label>
+          <input id="m-phone" name="phone" type="tel" placeholder="+7 (___) ___ __ __" autocomplete="tel">
+          <span class="err">Нужен номер телефона — не меньше 10 цифр.</span>
+        </div>
+        <div class="field" id="mf-comment">
+          <label for="m-comment">Комментарий</label>
+          <textarea id="m-comment" name="comment" rows="3" placeholder="Количество, цвета по RAL, адрес объекта"></textarea>
+        </div>
+        <label class="consent">
+          <input type="checkbox" id="m-consent">
+          <span>Согласен с <a href="privacy.html">политикой обработки данных</a>.</span>
+        </label>
+        <button class="btn" type="submit">Сформировать письмо</button>
+        <div class="form-status" id="modalStatus" role="status" aria-live="polite"></div>
+      </form>
+      <p class="hint" style="margin-top:18px">Письмо откроется в вашем почтовом клиенте. Ничего не отправляется автоматически.</p>
+    </div>
+  </div>
+</div>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" inert role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+  <button class="lb-btn lb-close" type="button" data-lb-close aria-label="Закрыть">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="Предыдущее фото">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <img id="lbImage" alt="">
+  <button class="lb-btn lb-next" type="button" data-lb-next aria-label="Следующее фото">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<script src="assets/data.js?v=20261208"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.SITE_DATA;
+  if (!D || !D.products || !D.products.length) {
+    var warn = document.createElement("div");
+    warn.className = "boot-warn";
+    warn.innerHTML = "<b>Похоже, открыт только файл index.html.</b><br>" +
+      "Рядом с ним должна лежать папка <code>assets/</code> — в ней лежат фотографии, видео и данные каталога. " +
+      "Распакуйте архив целиком и откройте index.html из получившейся папки.";
+    document.body.insertBefore(warn, document.body.firstChild);
+    return;
+  }
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var REQUEST_EMAIL = "armafblago@gmail.com";
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtPrice(n) {
+    return new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(n) + " ₽";
+  }
+  function initials(name) {
+    var parts = name.replace(/[«»"]/g, "").split(/\s+/).filter(Boolean);
+    return (parts[0] ? parts[0][0] : "") + (parts.length > 1 ? parts[parts.length - 1][0] : "");
+  }
+
+  /* ---------- categories ---------- */
+  var catGrid = $("#catGrid");
+  var catCovers = {
+    "bench-metal": "cover-bench-metal.jpg",
+    "bench-concrete": "cover-bench-concrete.jpg",
+    "urn-metal": "cover-urn-metal.jpg",
+    "urn-concrete": "cover-urn-concrete.jpg",
+    "vazon": "cover-vazon.jpg",
+    "limiter": "cover-limiter.jpg",
+    "amphora": "cover-amphora.jpg"
+  };
+  D.categories.forEach(function (c) {
+    var count = D.products.filter(function (p) { return p.cat === c.id; }).length;
+    var el = document.createElement("button");
+    el.type = "button";
+    el.className = "cat-card" + (["vazon","limiter","amphora"].indexOf(c.id) !== -1 ? " cat-card--studio" : "");
+    el.setAttribute("data-cat", c.id);
+    el.innerHTML =
+      '<img src="assets/img/' + catCovers[c.id] + '" alt="' + esc(c.title) + '" loading="lazy">' +
+      '<span class="count">' + count + '</span>' +
+      '<span class="body"><span class="cat-title">' + esc(c.title) + '</span>' +
+      '<span class="go">Смотреть <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>';
+    catGrid.appendChild(el);
+  });
+  catGrid.addEventListener("click", function (e) {
+    var card = e.target.closest("[data-cat]");
+    if (!card) return;
+    setCategory(card.getAttribute("data-cat"));
+    $("#catalog").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* ---------- catalog ---------- */
+  var state = { cat: "all", q: "", sort: "default", shown: 12 };
+  var chips = $("#chips"), grid = $("#productGrid"), resultCount = $("#resultCount"),
+      loadMore = $("#loadMore"), resetBtn = $("#resetFilters"), searchInput = $("#searchInput"),
+      sortBtn = $("#sortBtn"), sortMenu = $("#sortMenu"), sortCurrent = $("#sortCurrent");
+
+  function counts() {
+    var m = { all: D.products.length };
+    D.categories.forEach(function (c) { m[c.id] = 0; });
+    D.products.forEach(function (p) { m[p.cat] = (m[p.cat] || 0) + 1; });
+    return m;
+  }
+  var C = counts();
+
+  var chipData = [{ id: "all", title: "Все изделия" }].concat(D.categories);
+  chipData.forEach(function (c) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (c.id === "all" ? " active" : "");
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", c.id === "all" ? "true" : "false");
+    b.setAttribute("data-chip", c.id);
+    b.innerHTML = esc(c.title) + '<span class="n">' + (C[c.id] || 0) + '</span>';
+    chips.appendChild(b);
+  });
+
+  function setCategory(id) {
+    state.cat = id;
+    state.shown = 12;
+    $$("[data-chip]", chips).forEach(function (b) {
+      var on = b.getAttribute("data-chip") === id;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    render();
+  }
+
+  function filtered() {
+    var q = state.q.trim().toLowerCase();
+    var list = D.products.filter(function (p) {
+      if (state.cat !== "all" && p.cat !== state.cat) return false;
+      if (!q) return true;
+      return (p.name + " " + p.code).toLowerCase().indexOf(q) !== -1;
+    });
+    if (state.sort === "price-asc") list.sort(function (a, b) { return a.price - b.price; });
+    if (state.sort === "price-desc") list.sort(function (a, b) { return b.price - a.price; });
+    if (state.sort === "name") list.sort(function (a, b) { return a.name.localeCompare(b.name, "ru"); });
+    return list;
+  }
+
+  function cardHTML(p) {
+    return '<button class="product" type="button" data-id="' + p.id + '" aria-label="' + esc(p.name + ", " + fmtPrice(p.price)) + '">' +
+      '<span class="thumb"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" width="760" height="598">' +
+      (p.code ? '<span class="code">' + esc(p.code) + '</span>' : "") + '</span>' +
+      '<span class="info"><span class="pname">' + esc(p.name) + '</span>' +
+      '<span class="specs">' + p.l + " × " + p.w + " × " + p.h + ' мм · ' + esc(p.mass) + '</span>' +
+      '<span class="foot"><span class="price">' + fmtPrice(p.price) + '</span>' +
+      '<span class="more">Подробнее <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
+      '</span></span></button>';
+  }
+
+  function render() {
+    var list = filtered();
+    var slice = list.slice(0, state.shown);
+    grid.innerHTML = slice.length
+      ? slice.map(cardHTML).join("")
+      : '<div class="empty" style="grid-column:1/-1"><b>Ничего не найдено.</b><br>Попробуйте другой запрос или выберите категорию — или позвоните нам: +7 (978) 264 74 40.</div>';
+    resultCount.textContent = "Найдено: " + list.length + " " + plural(list.length, ["изделие", "изделия", "изделий"]);
+    loadMore.hidden = list.length <= state.shown;
+    loadMore.disabled = list.length <= state.shown;
+    loadMore.textContent = list.length <= state.shown ? "Показаны все " + list.length + " " + plural(list.length, ["изделие", "изделия", "изделий"]) : "Показать ещё";
+    var dirty = state.cat !== "all" || state.q.trim() !== "" || state.sort !== "default";
+    resetBtn.hidden = !dirty;
+  }
+  function plural(n, forms) {
+    var n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return forms[0];
+    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return forms[1];
+    return forms[2];
+  }
+
+  chips.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-chip]");
+    if (b) setCategory(b.getAttribute("data-chip"));
+  });
+  searchInput.addEventListener("input", function () {
+    state.q = searchInput.value;
+    state.shown = 12;
+    render();
+  });
+  var sortOpts = [].slice.call(sortMenu.querySelectorAll(".sort-opt"));
+  function setSort(value) {
+    state.sort = value;
+    state.shown = 12;
+    sortOpts.forEach(function (o) {
+      var on = o.getAttribute("data-value") === value;
+      o.classList.toggle("is-active", on);
+      o.setAttribute("aria-selected", on ? "true" : "false");
+      if (on) sortCurrent.textContent = o.querySelector("span").textContent;
+    });
+    render();
+  }
+  function openSort(open) {
+    sortMenu.classList.toggle("open", open);
+    sortBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      var act = sortMenu.querySelector(".sort-opt.is-active") || sortOpts[0];
+      if (act) setTimeout(function () { act.focus({ preventScroll: true }); }, 0);
+    }
+  }
+  sortBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    openSort(!sortMenu.classList.contains("open"));
+  });
+  sortOpts.forEach(function (o, i) {
+    o.addEventListener("click", function () {
+      setSort(o.getAttribute("data-value"));
+      openSort(false);
+      sortBtn.focus({ preventScroll: true });
+    });
+    o.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setSort(o.getAttribute("data-value"));
+        openSort(false);
+        sortBtn.focus({ preventScroll: true });
+      } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        var next = sortOpts[(i + (e.key === "ArrowDown" ? 1 : sortOpts.length - 1)) % sortOpts.length];
+        if (next) next.focus();
+      } else if (e.key === "Escape") {
+        openSort(false);
+        sortBtn.focus();
+      }
+    });
+  });
+  sortBtn.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openSort(true);
+    }
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".sort-dd")) openSort(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && sortMenu.classList.contains("open")) {
+      openSort(false);
+      sortBtn.focus();
+    }
+  });
+  loadMore.addEventListener("click", function () {
+    var list = filtered();
+    state.shown = Math.min(state.shown + 12, list.length);
+    render();
+    loadMore.hidden = list.length <= state.shown;
+    loadMore.disabled = list.length <= state.shown;
+    loadMore.textContent = list.length <= state.shown ? "Показаны все " + list.length + " " + plural(list.length, ["изделие", "изделия", "изделий"]) : "Показать ещё";
+  }, { passive: true });
+  resetBtn.addEventListener("click", function () {
+    state.q = ""; searchInput.value = "";
+    setSort("default");
+    setCategory("all");
+  });
+  $$("[data-cat-link]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      setCategory(a.getAttribute("data-cat-link"));
+    });
+  });
+
+  grid.addEventListener("click", function (e) {
+    var card = e.target.closest("[data-id]");
+    if (!card) return;
+    openProduct(parseInt(card.getAttribute("data-id"), 10));
+  });
+
+  /* ---------- product dialog ---------- */
+  var productModal = $("#productModal"), productBody = $("#productBody"), productTitle = $("#productTitle");
+  var PALETTES = {
+    wood: [
+      { code: "RAL1001", hex: "#CEA474" },
+      { code: "RAL1034", hex: "#FF8248" },
+      { code: "RAL3007", hex: "#260C19" }
+    ],
+    concrete: [
+      { code: "RAL7004", hex: "#99AEB3" },
+      { code: "RAL7016", hex: "#1A2D34" },
+      { code: "Терраццо", hex: "terrazzo" }
+    ],
+    metal: [
+      { code: "RAL7004", hex: "#99AEB3" },
+      { code: "RAL7016", hex: "#1A2D34" },
+      { code: "RAL9005", hex: "#030406" }
+    ],
+    terracotta: [
+      { code: "RAL8004", hex: "#8B2D21" }
+    ]
+  };
+  function paletteKind(img) {
+    img = img || "";
+    if (img.indexOf("wood") > -1) return "wood";
+    if (img.indexOf("metal") > -1) return "metal";
+    if (img.indexOf("terracotta") > -1) return "terracotta";
+    return "concrete";
+  }
+  function isDark(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (r * 299 + g * 587 + b * 114) / 1000 < 140;
+  }
+  function swatchesHtml(img) {
+    var list = PALETTES[paletteKind(img)] || [];
+    return list.map(function (sw, i) {
+      var terrazzo = sw.hex === "terrazzo";
+      var cls = "swatch-dot" + (terrazzo ? " is-terrazzo" : "") + (!terrazzo && isDark(sw.hex) ? " is-dark" : "");
+      var style = terrazzo ? "" : ' style="background:' + sw.hex + '"';
+      return '<span class="swatch"><i class="' + cls + '"' + style + ' aria-hidden="true">' + (i + 1) + '</i>' +
+        '<b>' + sw.code + '</b></span>';
+    }).join("");
+  }
+  function openProduct(id) {
+    var p = D.products.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    productTitle.textContent = p.name;
+    var imgs = (p.photos && p.photos.length) ? [p.img].concat(p.photos).slice(0, 6) : [p.img];
+    var dotsHtml = "";
+    for (var ti = 0; ti < imgs.length; ti++) {
+      var active = ti === 0 ? " active" : "";
+      dotsHtml += '<button type="button" data-ti="' + ti + '" aria-label="Фото ' + (ti + 1) + '" class="thumb-nav' + active + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg></button>';
+    }
+    var palRows = (p.palettes || []).map(function (x) {
+      return '<div class="palette-row"><span>' + esc(x.t) + '</span>' +
+        '<div class="swatches">' + swatchesHtml(x.img) + '</div></div>';
+    });
+    var palHtml = palRows.length ? '<div class="palette"><b>Цветовая палитра</b>' + palRows.join('') + '</div>' : '';
+    var counterHtml = imgs.length > 1 ? '<span class="counter">1 / ' + imgs.length + '</span>' : "";
+    productBody.innerHTML =
+      '<div class="product-dialog">' +
+        '<div class="pic">' + counterHtml +
+          '<img src="' + imgs[0] + '" alt="' + esc(p.name) + '" id="dialogImg">' +
+          (imgs.length > 1 ? '<button type="button" class="nav-btn nav-prev" data-nav="-1" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+            '<button type="button" class="nav-btn nav-next" data-nav="1" aria-label="Следующее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>' : "") +
+          (imgs.length > 1 ? '<div class="thumb-nav">' + dotsHtml + '</div>' : "") +
+        '</div>' +
+        '<div>' +
+          '<div class="sub">' + (p.code ? "Артикул " + esc(p.code) : esc(p.name.split(" ")[0])) + '</div>' +
+          '<h3>' + esc(p.name) + '</h3>' +
+          '<table class="spec-table">' +
+            '<tr><td>Длина</td><td>' + p.l + ' мм</td></tr>' +
+            '<tr><td>Ширина</td><td>' + p.w + ' мм</td></tr>' +
+            '<tr><td>Высота</td><td>' + p.h + ' мм</td></tr>' +
+            '<tr><td>Масса изделия</td><td>' + esc(p.mass) + '</td></tr>' +
+            
+          '</table>' +
+          palHtml +
+          '<div class="dialog-price"><div><b>' + fmtPrice(p.price) + '</b><small>цена по каталогу производителя</small></div>' +
+          '<button class="btn btn--sm" type="button" id="askProduct">Запросить расчёт</button></div>' +
+        '</div>' +
+      '</div>';
+    openModal(productModal);
+    var dialogImg = $("#dialogImg");
+    var dots = productBody.querySelectorAll(".thumb-nav button");
+    var counterEl = productBody.querySelector(".counter");
+    var shot = 0;
+    function showShot(ti) {
+      shot = (ti + imgs.length) % imgs.length;
+      dialogImg.src = imgs[shot];
+      dialogImg.alt = esc(p.name) + " " + (shot + 1);
+      if (counterEl) counterEl.textContent = (shot + 1) + " / " + imgs.length;
+      dots.forEach(function (x) { x.classList.toggle("active", parseInt(x.getAttribute("data-ti"), 10) === shot); });
+    }
+    if (galleryTimer) { clearInterval(galleryTimer); galleryTimer = null; }
+    var pic = productBody.querySelector(".pic");
+    var autoplay = true;
+    function startAuto() {
+      if (!autoplay || imgs.length < 2 || galleryTimer) return;
+      galleryTimer = setInterval(function () { showShot(shot + 1); }, 3000);
+    }
+    function stopAuto(manual) {
+      if (manual) autoplay = false;
+      if (galleryTimer) { clearInterval(galleryTimer); galleryTimer = null; }
+    }
+    function go(d) { stopAuto(true); showShot(shot + d); }
+    if (imgs.length > 1) {
+      startAuto();
+
+      /* точки */
+      dots.forEach(function (b) {
+        b.addEventListener("click", function () { stopAuto(true); showShot(parseInt(b.getAttribute("data-ti"), 10)); });
+      });
+
+      /* стрелки */
+      productBody.querySelectorAll(".nav-btn").forEach(function (b) {
+        b.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          go(parseInt(b.getAttribute("data-nav"), 10));
+        });
+      });
+
+      /* свайп на тач-экранах */
+      var startX = null, startY = 0;
+      pic.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      pic.addEventListener("touchend", function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        var dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(dx < 0 ? 1 : -1); }
+        startX = null;
+      }, { passive: true });
+
+      /* клавиши ← → пока карточка открыта */
+      document.addEventListener("keydown", function (e) {
+        if (!productModal.classList.contains("open")) return;
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      });
+
+      /* плавная остановка при наведении курсора, пока клиент не начал листать сам */
+      pic.addEventListener("mouseenter", function () { stopAuto(false); });
+      pic.addEventListener("mouseleave", function () { startAuto(); });
+    }
+    var ask = $("#askProduct");
+    if (ask) ask.addEventListener("click", function () {
+      closeModal(productModal);
+      openRequest(p.name);
+    });
+  }
+
+  /* ---------- reviews ---------- */
+  var reviewGrid = $("#reviewGrid"), reviewsMore = $("#reviewsMore");
+  var REVIEWS_SHOWN = 8;
+  function renderReviews() {
+    reviewGrid.innerHTML = D.reviews.map(function (r, i) {
+      var hidden = i >= REVIEWS_SHOWN;
+      var long = r.text.length > 330;
+      return '<article class="review' + (hidden ? " review-hidden" : "") + '">' +
+        '<div class="mark" aria-hidden="true">“</div>' +
+        '<p' + (long ? ' class="clamp6"' : '') + '>' + esc(r.text) + '</p>' +
+        '<button class="read-more' + (long ? '' : ' is-empty') + '" type="button"' + (long ? '' : ' tabindex="-1" aria-hidden="true"') + '>Читать полностью</button>' +
+        '<footer><span class="avatar" aria-hidden="true">' + esc(initials(r.name)) + '</span>' +
+        '<span><b>' + esc(r.name) + '</b><small>Яндекс.Карты · ' + esc(r.date) + '</small></span>' +
+        (r.rating ? '<span class="rate" title="Оценка автора отзыва">' + r.rating + '/5</span>' : "") +
+        '</footer></article>';
+    }).join("");
+    reviewsMore.hidden = D.reviews.length <= REVIEWS_SHOWN;
+  }
+  renderReviews();
+  reviewGrid.addEventListener("click", function (e) {
+    var btn = e.target.closest(".read-more");
+    if (!btn) return;
+    var card = btn.closest(".review");
+    var wasExpanded = card.classList.contains("expanded");
+    $$(".review.expanded", reviewGrid).forEach(function (el) {
+      if (el !== card) {
+        el.classList.remove("expanded");
+        var otherBtn = el.querySelector(".read-more");
+        if (otherBtn) otherBtn.textContent = "Читать полностью";
+      }
+    });
+    card.classList.toggle("expanded", !wasExpanded);
+    btn.textContent = wasExpanded ? "Читать полностью" : "Свернуть";
+  });
+  reviewsMore.addEventListener("click", function () {
+    $$(".review-hidden", reviewGrid).forEach(function (el) { el.classList.remove("review-hidden"); });
+    reviewsMore.hidden = true;
+    reviewsMore.textContent = "Показаны все 20 отзывов";
+    reviewsMore.disabled = true;
+  }, { passive: true });
+
+  /* ---------- portfolio ---------- */
+  var pg = $("#portfolioGrid");
+  var PORTFOLIO_SHOWN = 12;
+  var tiles = [];
+  for (var i = 1; i <= 47; i++) {
+    tiles.push("assets/img/portfolio-" + (i < 10 ? "0" + i : i) + ".jpg");
+  }
+  pg.innerHTML = tiles.map(function (src, i) {
+    return '<figure class="tile' + (i >= PORTFOLIO_SHOWN ? " hidden-tile" : "") + '" data-i="' + i + '" tabindex="0" role="button" aria-label="Открыть фотографию ' + (i + 1) + '">' +
+      '<img src="' + src + '" alt="Проект благоустройства с изделиями АРМАФ, фото ' + (i + 1) + '" loading="lazy"></figure>';
+  }).join("");
+  var portfolioMore = $("#portfolioMore");
+  portfolioMore.hidden = tiles.length <= PORTFOLIO_SHOWN;
+  portfolioMore.addEventListener("click", function () {
+    $$(".hidden-tile", pg).forEach(function (el) { el.classList.remove("hidden-tile"); });
+    portfolioMore.hidden = true;
+    portfolioMore.disabled = true;
+    portfolioMore.textContent = "Показаны все 47 фотографий";
+  }, { passive: true });
+  pg.addEventListener("click", function (e) {
+    var t = e.target.closest(".tile");
+    if (t) openLightbox(parseInt(t.getAttribute("data-i"), 10));
+  });
+  pg.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var t = e.target.closest(".tile");
+    if (t) { e.preventDefault(); openLightbox(parseInt(t.getAttribute("data-i"), 10)); }
+  });
+
+  /* ---------- videos ---------- */
+var VIDEOS = [
+    { src:"assets/video/video-01.mp4", title:"Производство и монтаж", dur:"0:50" },
+    { src:"assets/video/video-02.mp4", title:"Объект в Севастополе", dur:"1:44" },
+    { src:"assets/video/video-03.mp4", title:"Установка на площадке", dur:"0:32" },
+    { src:"assets/video/video-04.mp4", title:"Готовое изделие", dur:"1:00" },
+    { src:"assets/video/video-05.mp4", title:"Видео-визитка АРМАФ", dur:"2:30" },
+    { src:"assets/video/video-06.mp4", title:"Видео-визитка АРМАФ (2)", dur:"1:38" },
+    { src:"assets/video/video-07.mp4", title:"Союз архитекторов Севастополя", dur:"1:53" }
+  ];
+  var videoGrid = $("#videoGrid"), videoModal = $("#videoModal"), videoPlayer = $("#videoPlayer");
+  if (videoGrid) {
+    videoGrid.innerHTML = VIDEOS.map(function (v, i) {
+      return '<div class="video-card" data-video="' + i + '" tabindex="0" role="button" aria-label="Открыть видео: ' + v.title + '">' +
+        '<video class="thumb" muted loop playsinline preload="metadata" src="' + v.src + '"></video>' +
+        '<span class="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7 5v14l11-7z"/></svg></span>' +
+        '<span class="meta"><b>' + v.title + '</b>' + v.dur + '</span></div>';
+    }).join("");
+    videoGrid.addEventListener("click", function (e) {
+      var c = e.target.closest("[data-video]");
+      if (!c) return;
+      openVideo(parseInt(c.getAttribute("data-video"), 10));
+    });
+    videoGrid.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var c = e.target.closest("[data-video]");
+      if (c) { e.preventDefault(); openVideo(parseInt(c.getAttribute("data-video"), 10)); }
+    });
+  }
+  function openVideo(i) {
+    var v = VIDEOS[i];
+    if (!v) return;
+    videoPlayer.src = v.src;
+    videoPlayer.play().catch(function(){});
+    videoModal.removeAttribute("inert");
+    videoModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    var c = videoModal.querySelector("[data-video-close]");
+    if (c) c.focus();
+  }
+  function closeVideo() {
+    videoPlayer.pause();
+    videoPlayer.removeAttribute("src");
+    videoModal.classList.remove("open");
+    videoModal.setAttribute("inert", "");
+    document.body.style.overflow = "";
+  }
+  $$("[data-video-close]").forEach(function (b) { b.addEventListener("click", closeVideo); });
+  videoModal.addEventListener("click", function (e) { if (e.target === videoModal) closeVideo(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && videoModal.classList.contains("open")) { closeVideo(); }
+  });
+
+  /* ---------- Яндекс.Карта в контактах ---------- */
+  (function () {
+    var frame = document.querySelector(".map-frame");
+    var mapFrame = frame && frame.querySelector("iframe[data-map]");
+    if (!mapFrame) return;
+    var src = mapFrame.getAttribute("data-src");
+    function showMap() { frame.classList.add("is-ready"); }
+    function mount() {
+      if (mapFrame.getAttribute("src")) return;
+      mapFrame.addEventListener("load", showMap);
+      mapFrame.setAttribute("src", src);
+    }
+    /* грузим при подходе к секции, но и без наблюдателя карта обязана появиться */
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { mount(); io.disconnect(); }
+        });
+      }, { rootMargin: "400px" });
+      io.observe(frame);
+    }
+    window.addEventListener("load", function () { setTimeout(mount, 700); });
+    if (document.readyState === "complete") setTimeout(mount, 700);
+
+  })();
+
+  /* ---------- lightbox ---------- */
+  var lb = $("#lightbox"), lbImage = $("#lbImage"), lbCount = $("#lbCount"), lbIndex = 0, lbList = [];
+  function openLightbox(i, list) {
+    lbList = (list && list.length) ? list : tiles;
+    lbIndex = i % lbList.length;
+    updateLb();
+    lb.removeAttribute("inert");
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+    $("[data-lb-close]").focus();
+  }
+  function lbItem(n) {
+    var it = lbList[n];
+    return (typeof it === "string") ? { src: it, alt: "" } : it;
+  }
+  function updateLb() {
+    var it = lbItem(lbIndex);
+    lbImage.src = it.src;
+    lbImage.alt = it.alt || ("Проект благоустройства с изделиями АРМАФ, фото " + (lbIndex + 1));
+    lbCount.textContent = (lbIndex + 1) + " / " + lbList.length;
+  }
+  function lbStep(d) {
+    lbIndex = (lbIndex + d + lbList.length) % lbList.length;
+    updateLb();
+  }
+
+  /* фото пергол и ротонд в блоке «Нестандартные МАФы» */
+  var PERGOLA_PHOTOS = $$(".pergola-shot").map(function (b) {
+    var img = b.querySelector("img");
+    return { src: img.getAttribute("src"), alt: img.getAttribute("alt") };
+  });
+  $$(".pergola-shot").forEach(function (b, i) {
+    b.addEventListener("click", function () { openLightbox(i, PERGOLA_PHOTOS); });
+  });
+  $("[data-lb-close]").addEventListener("click", closeLightbox);
+  $("[data-lb-prev]").addEventListener("click", function () { lbStep(-1); });
+  $("[data-lb-next]").addEventListener("click", function () { lbStep(1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
+  function closeLightbox() {
+    lb.classList.remove("open");
+    lb.setAttribute("inert", "");
+    document.body.style.overflow = "";
+  }
+
+  /* ---------- график работы: открыто / закрыто ---------- */
+  (function () {
+    var el = $("#workStatus");
+    if (!el) return;
+    var fmt = new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Moscow", hour: "2-digit", minute: "2-digit", hour12: false });
+    var wd = new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Moscow", weekday: "short" });
+    var DAY_NUM = { "пн": 1, "вт": 2, "ср": 3, "чт": 4, "пт": 5, "сб": 6, "вс": 0 };
+    var PLAN = { 1: 17, 2: 17, 3: 17, 4: 17, 5: 17, 6: 12 };
+    var NAMES = { 0: "воскресенье", 1: "понедельник", 2: "вторник", 3: "среду", 4: "четверг", 5: "пятницу", 6: "субботу" };
+    function tick() {
+      var now = new Date();
+      var hm = fmt.format(now).split(":").map(Number);
+      var mins = hm[0] * 60 + hm[1];
+      var d = DAY_NUM[wd.format(now).toLowerCase().replace(".", "")];
+      if (d === undefined) d = now.getDay();
+      var close = PLAN[d], open = 9 * 60;
+      el.classList.remove("is-open", "is-closed");
+      if (close && mins >= open && mins < close * 60) {
+        var left = close * 60 - mins;
+        el.classList.add("is-open");
+        el.textContent = "Сейчас открыто · до " + ("0" + close).slice(-2) + ":00" +
+          (left <= 60 ? " (осталось " + left + " мин)" : "");
+      } else if (close && mins < open) {
+        el.classList.add("is-closed");
+        el.textContent = "Сейчас закрыто · откроемся сегодня в 09:00";
+      } else {
+        var nd = (d + 1) % 7, hop = 0;
+        while (!PLAN[nd] && hop < 7) { nd = (nd + 1) % 7; hop++; }
+        el.classList.add("is-closed");
+        el.textContent = "Сейчас закрыто · " + (nd ? "откроемся в " + NAMES[nd] + " в 09:00" : "ближайший приём — в понедельник в 09:00");
+      }
+    }
+    tick();
+    setInterval(tick, 60000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
+  })();
+
+  /* ---------- modals ---------- */
+  var openModals = [];
+  var galleryTimer = null;
+  var lastFocused = null;
+  function openModal(m) {
+    lastFocused = document.activeElement;
+    m.removeAttribute("inert");
+    m.classList.add("open");
+    document.body.style.overflow = "hidden";
+    openModals.push(m);
+    var f = m.querySelector("input, textarea, button[data-close]");
+    if (f) f.focus({ preventScroll: true });
+  }
+  function closeModal(m) {
+    if (m === productModal && galleryTimer) { clearInterval(galleryTimer); galleryTimer = null; }
+    m.classList.remove("open");
+    m.setAttribute("inert", "");
+    openModals = openModals.filter(function (x) { return x !== m; });
+    if (!openModals.length && !lb.classList.contains("open")) document.body.style.overflow = "";
+    if (lastFocused && lastFocused.focus) { try { lastFocused.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function closeTop() {
+    if (lb.classList.contains("open")) { closeLightbox(); return true; }
+    if (openModals.length) { closeModal(openModals[openModals.length - 1]); return true; }
+    if ($("#mobileMenu").classList.contains("open")) { toggleMenu(false); return true; }
+    return false;
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeTop(); return; }
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "ArrowLeft") lbStep(-1);
+    if (e.key === "ArrowRight") lbStep(1);
+  });
+  $$(".modal").forEach(function (m) {
+    m.addEventListener("click", function (e) { if (e.target === m) closeModal(m); });
+    $$("[data-close]", m).forEach(function (b) {
+      b.addEventListener("click", function () { closeModal(m); });
+    });
+  });
+
+  $("#catalogModal") && $$("[data-open-catalog]").forEach(function (b) {
+    b.addEventListener("click", function () { openModal($("#catalogModal")); });
+  });
+
+  /* ---------- request ---------- */
+  var requestModal = $("#requestModal"), modalForm = $("#modalForm"), modalStatus = $("#modalStatus");
+  $$("[data-open-request]").forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (mobileMenu.classList.contains("open")) toggleMenu(false);
+      openRequest("");
+    });
+  });
+  function openRequest(productName) {
+    modalForm.reset();
+    modalStatus.textContent = "";
+    $$(".field", modalForm).forEach(function (f) { f.classList.remove("invalid"); });
+    var c = $("#m-comment");
+    if (productName) c.value = productName + " — ";
+    openModal(requestModal);
+  }
+
+  function makeMailto(name, phone, comment) {
+    var subject = "Заявка с сайта АРМАФ" + (comment ? ": " + comment.slice(0, 60) : "");
+    var body = "Имя: " + name + "\nТелефон: " + phone + "\n\n" + (comment || "Интересует расчёт стоимости.");
+    return "mailto:" + REQUEST_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  function validate(form, prefix, name, phone, consent) {
+    var ok = true;
+    function mark(id, bad) {
+      var f = $("#" + id);
+      if (f) f.classList.toggle("invalid", bad);
+      if (bad) ok = false;
+    }
+    mark(prefix + "-name", name.trim().length < 2);
+    mark(prefix + "-phone", phone.replace(/\D/g, "").length < 10);
+    if (!consent) {
+      var c = form.querySelector("input[type=checkbox]");
+      if (c) { c.setAttribute("aria-invalid", "true"); }
+      ok = false;
+      form.querySelector(".consent").style.color = "#F0B49A";
+    } else {
+      var c2 = form.querySelector("input[type=checkbox]");
+      if (c2) c2.removeAttribute("aria-invalid");
+      form.querySelector(".consent").style.color = "";
+    }
+    return ok;
+  }
+  function afterSubmit(statusEl) {
+    statusEl.textContent = "Открываем почтовый клиент. Если окно не появилось — позвоните: +7 (978) 264 74 40.";
+  }
+
+  var form = $("#requestForm"), formStatus = $("#formStatus");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("#name").value, phone = $("#phone").value, comment = $("#comment").value,
+        consent = $("#consent").checked;
+    if (!validate(form, "f", name, phone, consent)) {
+      formStatus.textContent = "Проверьте выделенные поля.";
+      return;
+    }
+    afterSubmit(formStatus);
+    window.location.href = makeMailto(name, phone, comment);
+  });
+
+  modalForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("#m-name").value, phone = $("#m-phone").value, comment = $("#m-comment").value,
+        consent = $("#m-consent").checked;
+    if (!validate(modalForm, "mf", name, phone, consent)) {
+      modalStatus.textContent = "Проверьте выделенные поля.";
+      return;
+    }
+    afterSubmit(modalStatus);
+    window.location.href = makeMailto(name, phone, comment);
+  });
+
+  var phone = $("#phone");
+  phone.addEventListener("input", function () {
+    var d = phone.value.replace(/\D/g, "").slice(0, 11);
+    if (!d) { phone.value = ""; return; }
+    if (d[0] === "8") d = "7" + d.slice(1);
+    if (d[0] !== "7") d = "7" + d;
+    var out = "+7";
+    if (d.length > 1) out += " (" + d.slice(1, 4);
+    if (d.length >= 5) out += ") " + d.slice(4, 7);
+    if (d.length >= 8) out += " " + d.slice(7, 9);
+    if (d.length >= 10) out += " " + d.slice(9, 11);
+    phone.value = out;
+  });
+
+  /* ---------- header/menu/scroll ---------- */
+  var header = $("#header"), burger = $("#burger"), mobileMenu = $("#mobileMenu"), progress = $("#progress"), toTop = $("#toTop");
+  function toggleMenu(force) {
+    var on = typeof force === "boolean" ? force : !mobileMenu.classList.contains("open");
+    mobileMenu.classList.toggle("open", on);
+    mobileMenu.setAttribute("aria-hidden", on ? "false" : "true");
+    if (on) { mobileMenu.removeAttribute("inert"); } else { mobileMenu.setAttribute("inert", ""); }
+    burger.setAttribute("aria-expanded", on ? "true" : "false");
+    burger.setAttribute("aria-label", on ? "Закрыть меню" : "Открыть меню");
+    burger.innerHTML = on
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    document.body.style.overflow = on ? "hidden" : "";
+  }
+  burger.addEventListener("click", function () { toggleMenu(); });
+  mobileMenu.addEventListener("click", function (e) {
+    if (e.target.closest("a")) toggleMenu(false);
+  });
+
+  var navLinks = $$("#nav a");
+  var revealEls = $$(".reveal");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) { revealEls.forEach(function (el) { el.classList.add("in"); }); }
+
+  function syncNav() {
+    var best = null;
+    navLinks.forEach(function (a) {
+      var s = $(a.getAttribute("href"));
+      if (s && s.getBoundingClientRect().top <= 140) best = a;
+    });
+    navLinks.forEach(function (a) { a.classList.toggle("active", a === best); });
+  }
+function checkReveals() {
+    if (reduceMotion) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    revealEls.forEach(function (el) {
+      if (el.classList.contains("in")) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < vh *0.94 && r.bottom > 0) {
+        el.classList.add("in");
+        el.style.transitionDelay = "0s";
+      }
+    });
+  }
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    header.classList.toggle("scrolled", y > 8);
+    toTop.classList.toggle("show", y > 700);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + "%";
+    syncNav();
+    checkReveals();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  /* ---------- hero rotation ---------- */
+  var heroImgs = document.querySelectorAll(".hero-img");
+  var heroDotsWrap = document.querySelector(".hero-dots");
+  if (heroImgs.length > 1) {
+    var heroIdx = 0;
+    var heroTimer = null;
+    function heroDots() {
+      if (!heroDotsWrap) return;
+      heroDotsWrap.innerHTML = "";
+      for (var i = 0; i < heroImgs.length; i++) {
+        var d = document.createElement("button");
+        d.type = "button";
+        d.setAttribute("aria-label", "Показать фото " + (i + 1));
+        d.addEventListener("click", function (i) { return function () { heroIdx = i - 1; heroStep(); heroStart(); }; }(i));
+        heroDotsWrap.appendChild(d);
+      }
+    }
+    function heroStep() {
+      heroIdx = (heroIdx + 1) % heroImgs.length;
+      heroImgs.forEach(function (im, i) { im.classList.toggle("active", i === heroIdx); });
+      if (heroDotsWrap) {
+        var ds = heroDotsWrap.querySelectorAll("button");
+        ds.forEach(function (d, i) { d.classList.toggle("active", i === heroIdx); });
+      }
+    }
+    function heroStart() {
+      clearInterval(heroTimer);
+      heroTimer = setInterval(heroStep, 5000);
+    }
+    function heroStop() { clearInterval(heroTimer); heroTimer = null; }
+    heroDots();
+    heroStart();
+    var heroFrame = document.querySelector(".hero-media .frame");
+    if (heroFrame) {
+      heroFrame.addEventListener("mouseenter", heroStop);
+      heroFrame.addEventListener("mouseleave", heroStart);
+      heroFrame.addEventListener("touchstart", heroStop, { passive: true });
+      heroFrame.addEventListener("touchend", heroStart, { passive: true });
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) heroStop(); else heroStart();
+    });
+  }
+
+  $("#year").textContent = new Date().getFullYear();
+
+  /* initial */
+  render();
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var START = new Date(2001, 1, 16);
+  var el = document.getElementById("companyAge");
+  if (!el) return;
+
+  function plural(n, one, few, many) {
+    var n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+    return many;
+  }
+
+  function ageAt(now) {
+    var y = now.getFullYear() - START.getFullYear();
+    var m = now.getMonth() - START.getMonth();
+    var d = now.getDate() - START.getDate();
+    if (d < 0) {
+      m -= 1;
+      d += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    }
+    if (m < 0) { y -= 1; m += 12; }
+    return { y: y, m: m, d: d };
+  }
+
+  function render() {
+    var a = ageAt(new Date());
+    el.textContent = a.y + " " + plural(a.y, "год", "года", "лет") + ", " +
+      a.m + " " + plural(a.m, "месяц", "месяца", "месяцев") + " и " +
+      a.d + " " + plural(a.d, "день", "дня", "дней");
+  }
+
+  render();
+  setInterval(render, 3600000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) render();
+  });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var D = window.SITE_DATA;
+  if (!D || !D.reviews) return;
+
+  var value = (D.rating && D.rating.value) || 4.8;
+  var pct = Math.max(0, Math.min(100, value / 5 * 100)).toFixed(1) + "%";
+
+  document.querySelectorAll(".stars").forEach(function (el) {
+    if (el.querySelector(".stars-fill")) return;
+    var fill = document.createElement("span");
+    fill.className = "stars-fill";
+    fill.innerHTML = el.innerHTML;
+    el.classList.add("stars--rated");
+    el.style.setProperty("--pct", pct);
+    el.appendChild(fill);
+  });
+
+  var box = document.getElementById("ratingDist");
+  if (!box) return;
+  var counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+  D.reviews.forEach(function (r) {
+    var v = Math.round(r.rating || 5);
+    if (counts[v] === undefined) counts[v] = 0;
+    counts[v] += 1;
+  });
+  var total = D.reviews.length;
+  var rows = [5, 4, 3, 2, 1].map(function (star) {
+    var n = counts[star] || 0;
+    var w = total ? (n / total * 100) : 0;
+    return '<div class="dist-row"><span>' + star + '</span>' +
+      '<span class="dist-bar"><i style="width:' + w.toFixed(1) + '%"></i></span>' +
+      '<span class="dist-num">' + n + '</span></div>';
+  }).join("");
+  box.innerHTML = rows + '<small>Оценки по 20 отзывам с текстом; всего на Яндекс.Картах 24 оценки и средний балл ' + value.toFixed(1) + ' из 5.</small>';
+})();
+</script>
+</body>
+</html>
